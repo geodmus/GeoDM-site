@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markets — Geo Digital Media | Every Market. One Board.</title>
+<meta name="description" content="Live NFL prediction market prices from Kalshi and Polymarket, side by side. We don't take bets — we show you the market. By Geo Digital Media.">
+<meta property="og:title" content="Every Market. One Board. — GEODMUS Markets">
+<meta property="og:description" content="Kalshi vs Polymarket prices on every NFL game, live. Spot the gap before the room does.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://geodm.us/markets/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a08;--panel:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);
+  --ink:#f4f6f2;--mut:#a7b0a4;--green:#00d25a;--green2:#00f068;--teal:#2dd4bf;--gold:#f5c842;--radius:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;line-height:1.55}
+::selection{background:var(--green);color:#04140a}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.green{color:var(--green)}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(700px 420px at 82% -6%,rgba(0,210,90,.14),transparent 65%),
+             radial-gradient(600px 400px at 6% 22%,rgba(45,212,191,.08),transparent 65%),
+             radial-gradient(800px 500px at 50% 115%,rgba(0,210,90,.09),transparent 65%)}
+main,header,footer{position:relative;z-index:1}
+header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(10,10,8,.72);border-bottom:1px solid var(--line);z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.wordmark{font-weight:800;letter-spacing:.06em;font-size:17px}
+.wordmark b{color:var(--green)}
+.navlinks{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--mut)}
+.navlinks a:hover{color:var(--ink)}
+.navlinks a.hot{color:var(--green);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#04140a;font-weight:700;
+  padding:13px 24px;border-radius:999px;font-size:15px;border:1px solid var(--green);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,210,90,.35);background:var(--green2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--green);box-shadow:none;color:var(--green)}
+.btn.small{padding:10px 19px;font-size:14px}
+.hero{padding:72px 0 34px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--green);
+  border:1px solid rgba(0,210,90,.35);border-radius:999px;padding:7px 15px;background:rgba(0,210,90,.06)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(58px,8vw,104px);line-height:.94;margin:24px 0 16px}
+.hero p.sub{font-size:18px;color:var(--mut);max-width:640px}
+.statusbar{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;align-items:center}
+.pill{font-size:12.5px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 15px;background:var(--panel)}
+.pill b{color:var(--ink)}
+.pill .live{color:var(--green);font-weight:800}
+.board{padding:26px 0 10px}
+.dayhead{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;margin:38px 0 14px;color:var(--ink)}
+.dayhead span{color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.game{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:20px 22px;
+  transition:border-color .2s ease,transform .2s ease}
+.game:hover{border-color:rgba(0,210,90,.45);transform:translateY(-2px)}
+.game .meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.game .kick{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.gapbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:#1a1402;background:var(--gold);
+  border-radius:999px;padding:4px 11px}
+table.prices{width:100%;border-collapse:collapse}
+table.prices th{font-size:11px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase;text-align:right;
+  padding:0 0 8px;font-weight:700}
+table.prices th:first-child{text-align:left}
+table.prices td{padding:7px 0;border-top:1px solid rgba(255,255,255,.06);text-align:right;vertical-align:middle}
+table.prices td.team{text-align:left;font-weight:700;font-size:15px}
+table.prices td.team .abbr{color:var(--mut);font-weight:600;font-size:12px;margin-left:7px;letter-spacing:.08em}
+.price{display:inline-block;min-width:74px;text-align:center;font-weight:800;font-size:16px;
+  border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:rgba(0,0,0,.32)}
+.price small{display:block;font-size:10px;font-weight:600;color:var(--mut);letter-spacing:.06em}
+.price.best{border-color:var(--green);color:var(--green2);box-shadow:0 0 0 1px rgba(0,210,90,.35),0 6px 18px rgba(0,210,90,.14)}
+.price.best small{color:rgba(0,240,104,.75)}
+.price.na{color:var(--mut);font-weight:600}
+.game .links{display:flex;gap:18px;margin-top:13px;font-size:12.5px;font-weight:700}
+.game .links a{color:var(--teal)}
+.game .links a:hover{color:var(--green2)}
+.howto{margin:64px 0 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.howto .h{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--panel)}
+.howto .n{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--green)}
+.howto h3{font-size:16px;margin:8px 0 7px}
+.howto p{color:var(--mut);font-size:14px}
+.cross{margin-top:56px;border:1px solid var(--line);border-radius:24px;padding:38px;background:var(--panel);
+  display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.cross h3{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1}
+.cross p{color:var(--mut);margin-top:8px;max-width:560px}
+.final{margin:56px 0 80px;border:1px solid rgba(0,210,90,.4);border-radius:28px;padding:52px;
+  background:linear-gradient(155deg,rgba(0,210,90,.13),rgba(10,10,8,.4) 55%);text-align:left}
+.final h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,7vw,88px);line-height:.95}
+.final p{color:var(--mut);max-width:600px;margin:14px 0 26px;font-size:16.5px}
+.disclaimer{color:#6d776b;font-size:12.5px;max-width:820px;margin:0 0 54px}
+footer{border-top:1px solid var(--line);padding:38px 0 46px;color:var(--mut);font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot a:hover{color:var(--green)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.howto{grid-template-columns:1fr}.navlinks{display:none}.final{padding:38px 26px}}
+@media(prefers-reduced-motion:reduce){.eyebrow .dot{animation:none}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="https://geodm.us">MARKETS<b>.</b>GEODM<b>.</b>US</a>
+    <nav class="navlinks">
+      <a href="/ai/">Content Studio</a>
+      <a href="/ai/agents/">AI Agents</a>
+      <a href="/markets/" class="hot">Markets</a>
+      <a href="https://geodm.us/pricing.html">Pricing</a>
+    </nav>
+    <a class="btn small" href="https://calendly.com/hello-geodm/30min" target="_blank" rel="noopener">Book a Call ↗</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="eyebrow"><span class="dot"></span>GEODMUS — PREDICTION MARKET AGGREGATOR</span>
+    <h1>EVERY MARKET.<br><span class="green">ONE BOARD.</span></h1>
+    <p class="sub">Live NFL prices from Kalshi and Polymarket, side by side — so you can see where the markets agree, and where one of them is giving money away. We don't take bets. We show you the market.</p>
+    <div class="statusbar">
+      <span class="pill"><span class="live">● POLYMARKET LIVE</span> · <b id="polyTime">connecting…</b></span>
+      <span class="pill">KALSHI AS OF <b id="kalshiTime">—</b></span>
+      <span class="pill">BEST PRICE <b style="color:var(--green2)">HIGHLIGHTED</b></span>
+      <span class="pill"><b id="gameCount">—</b> GAMES ON THE BOARD</span>
+    </div>
+  </div>
+
+  <div class="wrap board" id="board"></div>
+
+  <div class="wrap">
+    <div class="howto">
+      <div class="h"><div class="n">01</div><h3>Price = probability</h3><p>A team trading at 62¢ is the market saying 62% to win. Win, and each share pays $1. Lose, it pays $0.</p></div>
+      <div class="h"><div class="n">02</div><h3>Two markets, one truth</h3><p>Kalshi and Polymarket price the same game independently. When they disagree, the cheaper side is the better buy — we highlight it.</p></div>
+      <div class="h"><div class="n">03</div><h3>We aggregate, they settle</h3><p>Tap through to trade on the licensed platform of your choice. GeoDMus never holds your money or your bet.</p></div>
+    </div>
+
+    <div class="cross">
+      <div>
+        <h3>WANT THE <span class="green">EDGE</span> BEHIND THE PRICES?</h3>
+        <p>The Data Room reads these markets every morning — where the room is wrong, where the line is soft, and what to do about it before kickoff.</p>
+      </div>
+      <a class="btn ghost" href="/ai/">Enter the Studio →</a>
+    </div>
+
+    <div class="final">
+      <h2>geo dm <span class="green">us.</span></h2>
+      <p>Want a board like this for your brand, your community, or your league? We build market dashboards, content engines, and AI agents — proven in public, priced in the open.</p>
+      <a class="btn" href="https://calendly.com/hello-geodm/30min" target="_blank" rel="noopener">Book the Free Audit →</a>
+    </div>
+
+    <p class="disclaimer">Prices are pulled from the public Kalshi and Polymarket APIs and can move or differ from what you see on each platform. This page is information, not betting advice. Geo Digital Media does not accept wagers, hold customer funds, or operate a prediction market. Trading on Kalshi or Polymarket is subject to each platform's terms, eligibility, and jurisdictional rules — 18+ / 21+ where applicable. Never trade money you can't afford to lose.</p>
+  </div>
+</main>
+
+<footer><div class="wrap foot">
+  <div>© 2026 Geo Digital Media · Lansing, IL · <a href="mailto:hello@geodm.us">hello@geodm.us</a></div>
+  <div><a href="/ai/">Content Studio</a> · <a href="/ai/agents/">AI Agents</a> · <a href="https://geodm.us">geodm.us</a></div>
+</div></footer>
+
+<script>
+var SNAPSHOT = {
+ "generated": "2026-12-26T04:18:12.879689+00:00",
+ "games": [
+  {
+   "event": "KXNFLGAME-26DEC26CININD",
+   "kickoff": "2026-12-27T00:30:00Z",
+   "away": "CIN",
+   "home": "IND",
+   "awayName": "Cincinnati Bengals",
+   "homeName": "Indianapolis Colts",
+   "kalshi": {
+    "away": {
+     "bid": 0.78,
+     "ask": 0.79
+    },
+    "home": {
+     "bid": 0.21,
+     "ask": 0.22
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec26cinind"
+   },
+   "date": "2026-12-27",
+   "datePrev": "2026-12-26",
+   "polymarket": {
+    "slug": "nfl-cin-ind-2026-12-27",
+    "away": 0.795,
+    "home": 0.205,
+    "url": "https://polymarket.com/event/nfl-cin-ind-2026-12-27"
+   }
+  },
+  {
+   "event": "KXNFLGAME-26DEC26WASMIN",
+   "kickoff": "2026-12-27T04:00:00Z",
+   "away": "WAS",
+   "home": "MIN",
+   "awayName": "Washington Commanders",
+   "homeName": "Minnesota Vikings",
+   "kalshi": {
+    "away": {
+     "bid": 0.24,
+     "ask": 0.25
+    },
+    "home": {
+     "bid": 0.75,
+     "ask": 0.76
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec26wasmin"
+   },
+   "date": "2026-12-27",
+   "datePrev": "2026-12-26",
+   "polymarket": {
+    "slug": "nfl-was-min-2026-12-27",
+    "away": 0.245,
+    "home": 0.755,
+    "url": "https://polymarket.com/event/nfl-was-min-2026-12-27"
+   }
+  },
+  {
+   "event": "KXNFLGAME-26DEC27CARPIT",
+   "kickoff": "2026-12-27T21:00:00Z",
+   "away": "CAR",
+   "home": "PIT",
+   "awayName": "Carolina Panthers",
+   "homeName": "Pittsburgh Steelers",
+   "kalshi": {
+    "away": {
+     "bid": 0.59,
+     "ask": 0.6
+    },
+    "home": {
+     "bid": 0.4,
+     "ask": 0.41
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27carpit"
+   },
+   "date": "2026-12-27",
+   "datePrev": "2026-12-26",
+   "polymarket": {
+    "slug": "nfl-car-pit-2026-12-27",
+    "away": 0.595,
+    "home": 0.405,
+    "url": "https://polymarket.com/event/nfl-car-pit-2026-12-27"
+   }
+  },
+  {
+   "event": "KXNFLGAME-26DEC27TBATL",
+   "kickoff": "2026-12-27T21:00:00Z",
+   "away": "TB",
+   "home": "ATL",
+   "awayName": "Tampa Bay Buccaneers",
+   "homeName": "Atlanta Falcons",
+   "kalshi": {
+    "away": {
+     "bid": 0.6,
+     "ask": 0.61
+    },
+    "home": {
+     "bid": 0.39,
+     "ask": 0.4
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27tbatl"
+   },
+   "date": "2026-12-27",
+   "datePrev": "2026-12-26",
+   "polymarket": {
+    "slug": "nfl-tb-atl-2026-12-27",
+    "away": 0.605,
+    "home": 0.395,
+    "url": "https://polymarket.com/event/nfl-tb-atl-2026-12-27"
+   }
+  },
+  {
+   "event": "KXNFLGAME-26DEC27NENYJ",
+   "kickoff": "2026-12-27T21:00:00Z",
+   "away": "NE",
+   "home": "NYJ",
+   "awayName": "New England Patriots",
+   "homeName": "New York Jets",
+   "kalshi": {
+    "away": {
+     "bid": 0.42,
+     "ask": 0.43
+    },
+    "home": {
+     "bid": 0.57,
+     "ask": 0.58
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27nenyj"
+   },
+   "date": "2026-12-27",
+   "datePrev": "2026-12-26",
+   "polymarket": {
+    "slug": "nfl-ne-nyj-2026-12-27",
+    "away": 0.425,
+    "home": 0.575,
+    "url": "https://polymarket.com/event/nfl-ne-nyj-2026-12-27"
+   }
+  },
+  {
+   "event": "KXNFLGAME-26DEC27LACMIA",
+   "kickoff": "2026-12-27T21:00:00Z",
+   "away": "LAC",
+   "home": "MIA",
+   "awayName": "Los Angeles Chargers",
+   "homeName": "Miami Dolphins",
+   "kalshi": {
+    "away": {
+     "bid": 0.66,
+     "ask": 0.67
+    },
+    "home": {
+     "bid": 0.32,
+     "ask": 0.33
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27lacmia"
+   },
+   "date": "2026-12-27",
+   "datePrev": "2026-12-26",
+   "polymarket": {
+    "slug": "nfl-lac-mia-2026-12-27",
+    "away": 0.665,
+    "home": 0.335,
+    "url": "https://polymarket.com/event/nfl-lac-mia-2026-12-27"
+   }
+  },
+  {
+   "event": "KXNFLGAME-26DEC27CLEBAL",
+   "kickoff": "2026-12-27T21:00:00Z",
+   "away": "CLE",
+   "home": "BAL",
+   "awayName": "Cleveland Browns",
+   "homeName": "Baltimore Ravens",
+   "kalshi": {
+    "away": {
+     "bid": 0.39,
+     "ask": 0.4
+    },
+    "home": {
+     "bid": 0.6,
+     "ask": 0.61
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27clebal"
+   },
+   "date": "2026-12-27",
+   "datePrev": "2026-12-26",
+   "polymarket": {
+    "slug": "nfl-cle-bal-2026-12-27",
+    "away": 0.385,
+    "home": 0.615,
+    "url": "https://polymarket.com/event/nfl-cle-bal-2026-12-27"
+   }
+  },
+  {
+   "event": "KXNFLGAME-26DEC27ARINO",
+   "kickoff": "2026-12-27T21:00:00Z",
+   "away": "ARI",
+   "home": "NO",
+   "awayName": "Arizona Cardinals",
+   "homeName": "New Orleans Saints",
+   "kalshi": {
+    "away": {
+     "bid": 0.27,
+     "ask": 0.29
+    },
+    "home": {
+     "bid": 0.72,
+     "ask": 0.73
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27arino"
+   },
+   "date": "2026-12-27",
+   "datePrev": "2026-12-26",
+   "polymarket": {
+    "slug": "nfl-ari-no-2026-12-27",
+    "away": 0.285,
+    "home": 0.715,
+    "url": "https://polymarket.com/event/nfl-ari-no-2026-12-27"
+   }
+  },
+  {
+   "event": "KXNFLGAME-26DEC27TENLV",
+   "kickoff": "2026-12-28T00:05:00Z",
+   "away": "TEN",
+   "home": "LV",
+   "awayName": "Tennessee Titans",
+   "homeName": "Las Vegas Raiders",
+   "kalshi": {
+    "away": {
+     "bid": 0.41,
+     "ask": 0.42
+    },
+    "home": {
+     "bid": 0.59,
+     "ask": 0.6
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27tenlv"
+   },
+   "date": "2026-12-28",
+   "datePrev": "2026-12-27",
+   "polymarket": {
+    "slug": "nfl-ten-lv-2026-12-27",
+    "away": 0.405,
+    "home": 0.595,
+    "url": "https://polymarket.com/event/nfl-ten-lv-2026-12-27"
+   }
+  },
+  {
+   "event": "KXNFLGAME-26DEC27SFKC",
+   "kickoff": "2026-12-28T00:25:00Z",
+   "away": "SF",
+   "home": "KC",
+   "awayName": "San Francisco 49ers",
+   "homeName": "Kansas City Chiefs",
+   "kalshi": {
+    "away": {
+     "bid": 0.6,
+     "ask": 0.61
+    },
+    "home": {
+     "bid": 0.39,
+     "ask": 0.4
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27sfkc"
+   },
+   "date": "2026-12-28",
+   "datePrev": "2026-12-27",
+   "polymarket": {
+    "slug": "nfl-sf-kc-2026-12-27",
+    "away": 0.605,
+    "home": 0.395,
+    "url": "https://polymarket.com/event/nfl-sf-kc-2026-12-27"
+   }
+  },
+  {
+   "event": "KXNFLGAME-26DEC27JACDAL",
+   "kickoff": "2026-12-28T04:20:00Z",
+   "away": "JAC",
+   "home": "DAL",
+   "awayName": "Jacksonville Jaguars",
+   "homeName": "Dallas Cowboys",
+   "kalshi": {
+    "away": {
+     "bid": 0.65,
+     "ask": 0.66
+    },
+    "home": {
+     "bid": 0.34,
+     "ask": 0.35
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27jacdal"
+   },
+   "date": "2026-12-28",
+   "datePrev": "2026-12-27",
+   "polymarket": {
+    "slug": "nfl-jax-dal-2026-12-28",
+    "away": 0.655,
+    "home": 0.345,
+    "url": "https://polymarket.com/event/nfl-jax-dal-2026-12-28"
+   }
+  },
+  {
+   "event": "KXNFLGAME-26DEC28NYGDET",
+   "kickoff": "2026-12-29T04:15:00Z",
+   "away": "NYG",
+   "home": "DET",
+   "awayName": "New York Giants",
+   "homeName": "Detroit Lions",
+   "kalshi": {
+    "away": {
+     "bid": 0.28,
+     "ask": 0.29
+    },
+    "home": {
+     "bid": 0.71,
+     "ask": 0.72
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec28nygdet"
+   },
+   "date": "2026-12-29",
+   "datePrev": "2026-12-28",
+   "polymarket": {
+    "slug": "nfl-nyg-det-2026-12-29",
+    "away": 0.285,
+    "home": 0.715,
+    "url": "https://polymarket.com/event/nfl-nyg-det-2026-12-29"
+   }
+  },
+  {
+   "event": "KXNFLGAME-26DEC31BALCIN",
+   "kickoff": "2027-01-01T04:15:00Z",
+   "away": "BAL",
+   "home": "CIN",
+   "awayName": "Baltimore Ravens",
+   "homeName": "Cincinnati Bengals",
+   "kalshi": {
+    "away": {
+     "bid": 0.26,
+     "ask": 0.28
+    },
+    "home": {
+     "bid": 0.72,
+     "ask": 0.74
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec31balcin"
+   },
+   "date": "2027-01-01",
+   "datePrev": "2026-12-31",
+   "polymarket": {
+    "slug": "nfl-bal-cin-2027-01-01",
+    "away": 0.27,
+    "home": 0.73,
+    "url": "https://polymarket.com/event/nfl-bal-cin-2027-01-01"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN02WASJAC",
+   "kickoff": "2027-01-03T00:30:00Z",
+   "away": "WAS",
+   "home": "JAC",
+   "awayName": "Washington Commanders",
+   "homeName": "Jacksonville Jaguars",
+   "kalshi": {
+    "away": {
+     "bid": 0.22,
+     "ask": 0.24
+    },
+    "home": {
+     "bid": 0.76,
+     "ask": 0.79
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan02wasjac"
+   },
+   "date": "2027-01-03",
+   "datePrev": "2027-01-02",
+   "polymarket": null
+  },
+  {
+   "event": "KXNFLGAME-27JAN02KCLAC",
+   "kickoff": "2027-01-03T04:00:00Z",
+   "away": "KC",
+   "home": "LAC",
+   "awayName": "Kansas City Chiefs",
+   "homeName": "Los Angeles Chargers",
+   "kalshi": {
+    "away": {
+     "bid": 0.78,
+     "ask": 0.8
+    },
+    "home": {
+     "bid": 0.2,
+     "ask": 0.22
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan02kclac"
+   },
+   "date": "2027-01-03",
+   "datePrev": "2027-01-02",
+   "polymarket": {
+    "slug": "nfl-kc-lac-2027-01-03",
+    "away": 0.8,
+    "home": 0.2,
+    "url": "https://polymarket.com/event/nfl-kc-lac-2027-01-03"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN03LARTB",
+   "kickoff": "2027-01-03T21:00:00Z",
+   "away": "LAR",
+   "home": "TB",
+   "awayName": "Los Angeles Rams",
+   "homeName": "Tampa Bay Buccaneers",
+   "kalshi": {
+    "away": {
+     "bid": 0.63,
+     "ask": 0.67
+    },
+    "home": {
+     "bid": 0.32,
+     "ask": 0.37
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03lartb"
+   },
+   "date": "2027-01-03",
+   "datePrev": "2027-01-02",
+   "polymarket": null
+  },
+  {
+   "event": "KXNFLGAME-27JAN03MINNYJ",
+   "kickoff": "2027-01-03T21:00:00Z",
+   "away": "MIN",
+   "home": "NYJ",
+   "awayName": "Minnesota Vikings",
+   "homeName": "New York Jets",
+   "kalshi": {
+    "away": {
+     "bid": 0.63,
+     "ask": 0.66
+    },
+    "home": {
+     "bid": 0.34,
+     "ask": 0.36
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03minnyj"
+   },
+   "date": "2027-01-03",
+   "datePrev": "2027-01-02",
+   "polymarket": {
+    "slug": "nfl-min-nyj-2027-01-03",
+    "away": 0.64,
+    "home": 0.36,
+    "url": "https://polymarket.com/event/nfl-min-nyj-2027-01-03"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN03BUFMIA",
+   "kickoff": "2027-01-03T21:00:00Z",
+   "away": "BUF",
+   "home": "MIA",
+   "awayName": "Buffalo Bills",
+   "homeName": "Miami Dolphins",
+   "kalshi": {
+    "away": {
+     "bid": 0.9,
+     "ask": 0.91
+    },
+    "home": {
+     "bid": 0.09,
+     "ask": 0.1
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03bufmia"
+   },
+   "date": "2027-01-03",
+   "datePrev": "2027-01-02",
+   "polymarket": {
+    "slug": "nfl-buf-mia-2027-01-03",
+    "away": 0.905,
+    "home": 0.095,
+    "url": "https://polymarket.com/event/nfl-buf-mia-2027-01-03"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN03INDCLE",
+   "kickoff": "2027-01-03T21:00:00Z",
+   "away": "IND",
+   "home": "CLE",
+   "awayName": "Indianapolis Colts",
+   "homeName": "Cleveland Browns",
+   "kalshi": {
+    "away": {
+     "bid": 0.27,
+     "ask": 0.31
+    },
+    "home": {
+     "bid": 0.69,
+     "ask": 0.71
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03indcle"
+   },
+   "date": "2027-01-03",
+   "datePrev": "2027-01-02",
+   "polymarket": {
+    "slug": "nfl-ind-cle-2027-01-03",
+    "away": 0.295,
+    "home": 0.705,
+    "url": "https://polymarket.com/event/nfl-ind-cle-2027-01-03"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN03SEACAR",
+   "kickoff": "2027-01-03T21:00:00Z",
+   "away": "SEA",
+   "home": "CAR",
+   "awayName": "Seattle Seahawks",
+   "homeName": "Carolina Panthers",
+   "kalshi": {
+    "away": {
+     "bid": 0.66,
+     "ask": 0.67
+    },
+    "home": {
+     "bid": 0.33,
+     "ask": 0.34
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03seacar"
+   },
+   "date": "2027-01-03",
+   "datePrev": "2027-01-02",
+   "polymarket": {
+    "slug": "nfl-sea-car-2027-01-03",
+    "away": 0.665,
+    "home": 0.335,
+    "url": "https://polymarket.com/event/nfl-sea-car-2027-01-03"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN03NOATL",
+   "kickoff": "2027-01-03T21:00:00Z",
+   "away": "NO",
+   "home": "ATL",
+   "awayName": "New Orleans Saints",
+   "homeName": "Atlanta Falcons",
+   "kalshi": {
+    "away": {
+     "bid": 0.45,
+     "ask": 0.48
+    },
+    "home": {
+     "bid": 0.51,
+     "ask": 0.54
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03noatl"
+   },
+   "date": "2027-01-03",
+   "datePrev": "2027-01-02",
+   "polymarket": {
+    "slug": "nfl-no-atl-2027-01-03",
+    "away": 0.47,
+    "home": 0.53,
+    "url": "https://polymarket.com/event/nfl-no-atl-2027-01-03"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN03PITTEN",
+   "kickoff": "2027-01-03T21:00:00Z",
+   "away": "PIT",
+   "home": "TEN",
+   "awayName": "Pittsburgh Steelers",
+   "homeName": "Tennessee Titans",
+   "kalshi": {
+    "away": {
+     "bid": 0.54,
+     "ask": 0.56
+    },
+    "home": {
+     "bid": 0.44,
+     "ask": 0.48
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03pitten"
+   },
+   "date": "2027-01-03",
+   "datePrev": "2027-01-02",
+   "polymarket": {
+    "slug": "nfl-pit-ten-2027-01-03",
+    "away": 0.545,
+    "home": 0.455,
+    "url": "https://polymarket.com/event/nfl-pit-ten-2027-01-03"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN03NYGDAL",
+   "kickoff": "2027-01-03T21:00:00Z",
+   "away": "NYG",
+   "home": "DAL",
+   "awayName": "New York Giants",
+   "homeName": "Dallas Cowboys",
+   "kalshi": {
+    "away": {
+     "bid": 0.45,
+     "ask": 0.47
+    },
+    "home": {
+     "bid": 0.53,
+     "ask": 0.55
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03nygdal"
+   },
+   "date": "2027-01-03",
+   "datePrev": "2027-01-02",
+   "polymarket": {
+    "slug": "nfl-nyg-dal-2027-01-03",
+    "away": 0.45,
+    "home": 0.55,
+    "url": "https://polymarket.com/event/nfl-nyg-dal-2027-01-03"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN03LVARI",
+   "kickoff": "2027-01-04T00:05:00Z",
+   "away": "LV",
+   "home": "ARI",
+   "awayName": "Las Vegas Raiders",
+   "homeName": "Arizona Cardinals",
+   "kalshi": {
+    "away": {
+     "bid": 0.6,
+     "ask": 0.63
+    },
+    "home": {
+     "bid": 0.37,
+     "ask": 0.39
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03lvari"
+   },
+   "date": "2027-01-04",
+   "datePrev": "2027-01-03",
+   "polymarket": {
+    "slug": "nfl-lv-ari-2027-01-03",
+    "away": 0.62,
+    "home": 0.38,
+    "url": "https://polymarket.com/event/nfl-lv-ari-2027-01-03"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN03DETCHI",
+   "kickoff": "2027-01-04T00:25:00Z",
+   "away": "DET",
+   "home": "CHI",
+   "awayName": "Detroit Lions",
+   "homeName": "Chicago Bears",
+   "kalshi": {
+    "away": {
+     "bid": 0.37,
+     "ask": 0.38
+    },
+    "home": {
+     "bid": 0.63,
+     "ask": 0.64
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03detchi"
+   },
+   "date": "2027-01-04",
+   "datePrev": "2027-01-03",
+   "polymarket": {
+    "slug": "nfl-det-chi-2027-01-03",
+    "away": 0.375,
+    "home": 0.625,
+    "url": "https://polymarket.com/event/nfl-det-chi-2027-01-03"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN03DENNE",
+   "kickoff": "2027-01-04T04:20:00Z",
+   "away": "DEN",
+   "home": "NE",
+   "awayName": "Denver Broncos",
+   "homeName": "New England Patriots",
+   "kalshi": {
+    "away": {
+     "bid": 0.6,
+     "ask": 0.61
+    },
+    "home": {
+     "bid": 0.39,
+     "ask": 0.41
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03denne"
+   },
+   "date": "2027-01-04",
+   "datePrev": "2027-01-03",
+   "polymarket": {
+    "slug": "nfl-den-ne-2027-01-03",
+    "away": 0.595,
+    "home": 0.405,
+    "url": "https://polymarket.com/event/nfl-den-ne-2027-01-03"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN03PHISF",
+   "kickoff": "2027-01-04T04:20:00Z",
+   "away": "PHI",
+   "home": "SF",
+   "awayName": "Philadelphia Eagles",
+   "homeName": "San Francisco 49ers",
+   "kalshi": {
+    "away": {
+     "bid": 0.09,
+     "ask": 0.1
+    },
+    "home": {
+     "bid": 0.9,
+     "ask": 0.91
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03phisf"
+   },
+   "date": "2027-01-04",
+   "datePrev": "2027-01-03",
+   "polymarket": {
+    "slug": "nfl-phi-sf-2027-01-04",
+    "away": 0.09,
+    "home": 0.91,
+    "url": "https://polymarket.com/event/nfl-phi-sf-2027-01-04"
+   }
+  },
+  {
+   "event": "KXNFLGAME-27JAN04HOUGB",
+   "kickoff": "2027-01-05T04:15:00Z",
+   "away": "HOU",
+   "home": "GB",
+   "awayName": "Houston Texans",
+   "homeName": "Green Bay Packers",
+   "kalshi": {
+    "away": {
+     "bid": 0.31,
+     "ask": 0.34
+    },
+    "home": {
+     "bid": 0.65,
+     "ask": 0.69
+    },
+    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan04hougb"
+   },
+   "date": "2027-01-05",
+   "datePrev": "2027-01-04",
+   "polymarket": {
+    "slug": "nfl-hou-gb-2027-01-05",
+    "away": 0.33,
+    "home": 0.67,
+    "url": "https://polymarket.com/event/nfl-hou-gb-2027-01-05"
+   }
+  }
+ ]
+};
+var games = SNAPSHOT.games;
+
+function cents(x){ return Math.round(x*100) + "¢"; }
+function pct(x){ return Math.round(x*100) + "%"; }
+function ctTime(iso){
+  return new Date(iso).toLocaleString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) + " CT";
+}
+function ctDay(iso){
+  return new Date(iso).toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric"});
+}
+function priceCell(val, best){
+  if(val === null || val === undefined) return '<span class="price na">—</span>';
+  return '<span class="price' + (best ? " best" : "") + '">' + cents(val) + "<small>" + pct(val) + " to win</small></span>";
+}
+function render(){
+  var board = document.getElementById("board");
+  var html = "", lastDay = "";
+  games.forEach(function(g){
+    var day = ctDay(g.kickoff);
+    if(day !== lastDay){ html += '<div class="dayhead">' + day.replace(/, ([A-Z][a-z]+ \d+)/, ', <span>$1</span>') + "</div><div class=\"grid\">"; if(lastDay) html = html.replace(/<div class="dayhead">/, "</div><div class=\"dayhead\">"); lastDay = day; }
+    var kA = g.kalshi.away.ask, kH = g.kalshi.home.ask;
+    var pA = g.polymarket ? g.polymarket.away : null;
+    var pH = g.polymarket ? g.polymarket.home : null;
+    var bestA = (pA !== null && pA < kA) ? "poly" : "kalshi";
+    var bestH = (pH !== null && pH < kH) ? "poly" : "kalshi";
+    var gap = 0;
+    if(pA !== null) gap = Math.max(gap, Math.abs(kA - pA));
+    if(pH !== null) gap = Math.max(gap, Math.abs(kH - pH));
+    html += '<div class="game"><div class="meta"><span class="kick">' + ctTime(g.kickoff) + "</span>" +
+      (gap >= 0.015 ? '<span class="gapbadge">' + Math.round(gap*100) + "¢ GAP</span>" : "") + "</div>" +
+      '<table class="prices"><tr><th>Matchup</th><th>Kalshi</th><th>Polymarket</th></tr>' +
+      '<tr><td class="team">' + g.awayName + '<span class="abbr">' + g.away + "</span></td><td>" +
+        priceCell(kA, bestA === "kalshi") + "</td><td>" + priceCell(pA, bestA === "poly") + "</td></tr>" +
+      '<tr><td class="team">' + g.homeName + '<span class="abbr">' + g.home + "</span></td><td>" +
+        priceCell(kH, bestH === "kalshi") + "</td><td>" + priceCell(pH, bestH === "poly") + "</td></tr></table>" +
+      '<div class="links"><a href="' + g.kalshi.url + '" target="_blank" rel="noopener">Trade on Kalshi ↗</a>' +
+      (g.polymarket ? '<a href="' + g.polymarket.url + '" target="_blank" rel="noopener">Trade on Polymarket ↗</a>' : "") +
+      "</div></div>";
+  });
+  html += "</div>";
+  board.innerHTML = html;
+  document.getElementById("gameCount").textContent = games.length;
+  document.getElementById("kalshiTime").textContent = ctTime(SNAPSHOT.generated);
+}
+render();
+
+// Live Polymarket refresh every 60s (public Gamma API)
+function refreshPoly(){
+  var slugs = games.filter(function(g){return g.polymarket;}).map(function(g){return g.polymarket.slug;});
+  var batches = [];
+  for(var i=0;i<slugs.length;i+=15) batches.push(slugs.slice(i,i+15));
+  Promise.all(batches.map(function(b){
+    var q = b.map(function(s){return "slug="+encodeURIComponent(s);}).join("&");
+    return fetch("https://gamma-api.polymarket.com/events?" + q).then(function(r){return r.json();});
+  })).then(function(results){
+    var bySlug = {};
+    results.flat().forEach(function(e){ bySlug[e.slug] = e; });
+    var updated = false;
+    games.forEach(function(g){
+      if(!g.polymarket) return;
+      var e = bySlug[g.polymarket.slug];
+      if(!e) return;
+      var ml = (e.markets||[]).filter(function(m){ return m.question.indexOf(":") === -1 && m.question.indexOf("vs") > -1; })[0];
+      if(!ml) return;
+      try{
+        var outcomes = JSON.parse(ml.outcomes), prices = JSON.parse(ml.outcomePrices).map(Number);
+        var awayMascot = g.awayName.split(" ").pop().toLowerCase();
+        var homeMascot = g.homeName.split(" ").pop().toLowerCase();
+        outcomes.forEach(function(o, idx){
+          if(o.toLowerCase().indexOf(awayMascot) > -1) g.polymarket.away = prices[idx];
+          if(o.toLowerCase().indexOf(homeMascot) > -1) g.polymarket.home = prices[idx];
+        });
+        updated = true;
+      }catch(err){}
+    });
+    if(updated){
+      render();
+      document.getElementById("polyTime").textContent =
+        "updated " + new Date().toLocaleTimeString("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit"}) + " CT";
+    }
+  }).catch(function(){
+    document.getElementById("polyTime").textContent = "snapshot " + ctTime(SNAPSHOT.generated);
+  });
+}
+refreshPoly();
+setInterval(refreshPoly, 60000);
+</script>
+</body>
+</html>

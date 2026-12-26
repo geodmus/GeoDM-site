@@ -23,6 +23,7 @@
   <!-- SERVICE PAGES -->
   <url><loc>https://geodm.us/ai/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://geodm.us/ai/agents/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://geodm.us/markets/</loc><priority>0.9</priority><changefreq>daily</changefreq></url>
 
   <!-- LOCATION PAGES -->
   <url><loc>https://geodm.us/digital-agency-chicagoland.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
