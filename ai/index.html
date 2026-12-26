@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Studio — Geo Digital Media | We Help You Create Content</title>
+<meta name="description" content="AI-powered content generation, websites, and automation for local businesses and creators — made by the same system running our own brands every day. Geo Digital Media, Lansing IL.">
+<meta property="og:title" content="We Help You Create Content — GEODMUS AI Studio">
+<meta property="og:description" content="Content generation, websites, brand, and automation — proven in public by the brands we run daily. Book a free audit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://geodm.us/ai/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a08; --bg2:#0e100c; --panel:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
+  --ink:#f4f6f2; --mut:#a7b0a4; --green:#00d25a; --green2:#00f068; --teal:#2dd4bf;
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;line-height:1.55}
+::selection{background:var(--green);color:#04140a}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:.02em;font-weight:400}
+.green{color:var(--green)}
+
+/* ambient background */
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(700px 420px at 82% -6%,rgba(0,210,90,.14),transparent 65%),
+    radial-gradient(600px 400px at 6% 22%,rgba(45,212,191,.08),transparent 65%),
+    radial-gradient(800px 500px at 50% 115%,rgba(0,210,90,.09),transparent 65%);}
+.floor{position:fixed;left:-20%;right:-20%;bottom:-12vh;height:46vh;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(rgba(0,210,90,.13) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,210,90,.13) 1px,transparent 1px);
+  background-size:56px 56px;transform:perspective(520px) rotateX(64deg);transform-origin:bottom;
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.85),transparent 82%);
+          mask-image:linear-gradient(to top,rgba(0,0,0,.85),transparent 82%);}
+main,header,footer{position:relative;z-index:1}
+
+/* nav */
+header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(10,10,8,.72);border-bottom:1px solid var(--line);z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.wordmark{font-weight:800;letter-spacing:.06em;font-size:17px}
+.wordmark b{color:var(--green);font-weight:800}
+.navlinks{display:flex;gap:30px;font-size:14px;font-weight:500;color:var(--mut)}
+.navlinks a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#04140a;font-weight:700;
+  padding:13px 24px;border-radius:999px;font-size:15px;border:1px solid var(--green);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,210,90,.35);background:var(--green2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--green);box-shadow:none;color:var(--green)}
+.btn.small{padding:10px 19px;font-size:14px}
+
+/* hero */
+.hero{padding:86px 0 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--green);
+  border:1px solid rgba(0,210,90,.35);border-radius:999px;padding:7px 15px;background:rgba(0,210,90,.06)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,8.4vw,118px);line-height:.94;margin:26px 0 20px;letter-spacing:.01em}
+.hero p.sub{font-size:18px;color:var(--mut);max-width:520px}
+.hero-ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:38px;margin-top:52px;border-top:1px solid var(--line);padding-top:26px;flex-wrap:wrap}
+.stat .num{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1;color:var(--ink)}
+.stat .num span{color:var(--green)}
+.stat .lbl{font-size:12.5px;color:var(--mut);margin-top:5px;max-width:150px}
+
+/* showroom card wall */
+.wall{position:relative;height:560px;perspective:1100px}
+.card{position:absolute;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  backdrop-filter:blur(8px);box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden}
+.card .tag{position:absolute;top:12px;left:12px;font-size:10.5px;font-weight:700;letter-spacing:.14em;
+  background:rgba(0,0,0,.55);border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:#dff5e6;z-index:2}
+.card .cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:2}
+.card .cap .t{font-weight:700;font-size:14.5px}
+.card .cap .s{font-size:12px;color:#c9d4c6}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;
+  background:rgba(0,210,90,.92);display:flex;align-items:center;justify-content:center;z-index:2;
+  box-shadow:0 0 0 10px rgba(0,210,90,.18),0 14px 34px rgba(0,0,0,.5)}
+.play::after{content:"";border-left:16px solid #04140a;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.reel{width:218px;height:388px;left:6px;top:52px;transform:rotateY(13deg) rotateZ(-2deg);animation:float 7s ease-in-out infinite;
+  background:linear-gradient(168deg,#123524 0%,#0b2a1c 38%,#071a10 72%,#040d08 100%)}
+.reel::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(220px 300px at 70% 18%,rgba(0,240,104,.4),transparent 62%),
+             radial-gradient(180px 240px at 18% 82%,rgba(45,212,191,.32),transparent 62%)}
+.reel .views{position:absolute;top:52px;left:14px;z-index:2}
+.reel .views .n{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:.95}
+.reel .views .l{font-size:11px;letter-spacing:.16em;color:#bfe9cd;font-weight:700}
+.wide{width:340px;height:212px;right:0;top:6px;transform:rotateY(-11deg) rotateZ(1.4deg);animation:float 8.5s ease-in-out infinite reverse;
+  background:linear-gradient(150deg,#1a2b22,#0a1710 55%,#050b07)}
+.wide::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(300px 170px at 78% 8%,rgba(0,210,90,.38),transparent 60%),
+             linear-gradient(105deg,transparent 40%,rgba(45,212,191,.16) 58%,transparent 74%)}
+.graph{width:272px;height:196px;right:26px;bottom:64px;transform:rotateY(-8deg);animation:float 7.6s ease-in-out infinite;padding:16px}
+.graph .gt{font-size:11px;letter-spacing:.16em;color:var(--mut);font-weight:700}
+.graph .gn{font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1;margin:4px 0 2px}
+.graph .gn span{color:var(--green);font-size:22px}
+.post{width:212px;height:252px;left:118px;bottom:0;transform:rotateY(9deg) rotateZ(1.6deg);animation:float 9.2s ease-in-out infinite reverse;padding:14px}
+.post .ph{display:flex;align-items:center;gap:9px}
+.post .ava{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 210deg,var(--green),var(--teal),#0b3d22,var(--green))}
+.post .ph .h{font-size:12.5px;font-weight:700}
+.post .ph .m{font-size:11px;color:var(--mut)}
+.post .img{height:118px;border-radius:12px;margin:12px 0 10px;
+  background:linear-gradient(150deg,#274435,#101f16 60%,#08130c);position:relative;overflow:hidden}
+.post .img::after{content:"";position:absolute;inset:0;background:radial-gradient(160px 100px at 72% 22%,rgba(0,240,104,.35),transparent 62%)}
+.post .row{display:flex;gap:16px;font-size:12px;color:var(--mut);font-weight:600}
+.post .row b{color:var(--ink)}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -13px}}
+
+/* ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:15px 0;background:rgba(255,255,255,.015)}
+.ticker .track{display:flex;gap:44px;white-space:nowrap;width:max-content;animation:crawl 30s linear infinite;
+  font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.14em;color:#cfe3d2}
+.ticker .track i{color:var(--green);font-style:normal}
+@keyframes crawl{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:96px 0 8px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--green);text-transform:uppercase}
+h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,5.6vw,68px);line-height:1;margin:14px 0 14px}
+.lede{color:var(--mut);font-size:17px;max-width:640px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.svc .item{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--panel);
+  transition:transform .2s ease,border-color .2s ease}
+.svc .item:hover{transform:translateY(-4px);border-color:rgba(0,210,90,.5)}
+.svc .item.featured{grid-column:span 2;background:linear-gradient(150deg,rgba(0,210,90,.13),rgba(45,212,191,.05) 55%,rgba(255,255,255,.02));
+  border-color:rgba(0,210,90,.4)}
+.svc .ic{width:44px;height:44px;border-radius:12px;background:rgba(0,210,90,.12);border:1px solid rgba(0,210,90,.35);
+  display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px}
+.svc h3{font-size:19px;margin-bottom:8px}
+.svc p{color:var(--mut);font-size:14.5px}
+.svc .price{margin-top:18px;font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--green);letter-spacing:.03em}
+.svc .price small{font-family:'Inter',sans-serif;font-size:12px;color:var(--mut);letter-spacing:0}
+
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.proof .p{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--panel);
+  display:flex;flex-direction:column;transition:transform .2s ease,border-color .2s ease}
+a.p:hover{transform:translateY(-4px);border-color:rgba(0,210,90,.55)}
+.proof .big{font-family:'Bebas Neue',sans-serif;font-size:56px;line-height:.95;color:var(--ink)}
+.proof .big span{color:var(--green)}
+.proof .name{font-weight:800;font-size:16px;margin:14px 0 6px}
+.proof .desc{color:var(--mut);font-size:13.5px;flex:1}
+.proof .role{margin-top:16px;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.step{border-top:2px solid rgba(0,210,90,.35);padding-top:22px}
+.step .n{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--green)}
+.step h3{font-size:17px;margin:8px 0 7px}
+.step p{color:var(--mut);font-size:14px}
+
+/* pricing */
+.pricing{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;margin-top:46px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:var(--panel);display:flex;flex-direction:column}
+.plan.hot{border-color:var(--green);background:linear-gradient(160deg,rgba(0,210,90,.14),rgba(255,255,255,.02) 60%);
+  box-shadow:0 24px 60px rgba(0,210,90,.14)}
+.plan .pn{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.plan.hot .pn{color:var(--green)}
+.plan .pp{font-family:'Bebas Neue',sans-serif;font-size:60px;line-height:1;margin:14px 0 4px}
+.plan .pp small{font-size:22px;color:var(--mut)}
+.plan ul{list-style:none;margin:18px 0 26px;flex:1}
+.plan li{color:var(--mut);font-size:14.5px;padding:7px 0 7px 26px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.fine{color:var(--mut);font-size:13px;margin-top:20px}
+
+/* faq */
+.faq{margin-top:42px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:22px 4px}
+.faq summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--green);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mut);margin-top:12px;max-width:720px;font-size:15px}
+
+/* final cta */
+.final{margin:110px 0 90px;border:1px solid rgba(0,210,90,.4);border-radius:28px;padding:60px;
+  background:linear-gradient(155deg,rgba(0,210,90,.13),rgba(10,10,8,.4) 55%);display:grid;grid-template-columns:1fr 1fr;gap:52px}
+.final h2{font-size:clamp(56px,7vw,92px)}
+.final .lede{margin-bottom:28px}
+form{display:grid;gap:13px}
+form input,form textarea{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:13px;color:var(--ink);
+  padding:15px 17px;font-family:'Inter',sans-serif;font-size:15px;width:100%}
+form input:focus,form textarea:focus{outline:none;border-color:var(--green)}
+form textarea{min-height:104px;resize:vertical}
+.formmsg{font-size:14px;color:var(--green);min-height:20px}
+
+footer{border-top:1px solid var(--line);padding:38px 0 46px;color:var(--mut);font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot a:hover{color:var(--green)}
+
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:56px}
+  .wall{height:520px;max-width:560px}
+  .svc{grid-template-columns:1fr 1fr}.svc .item.featured{grid-column:span 2}
+  .proof{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .pricing{grid-template-columns:1fr}
+  .final{grid-template-columns:1fr;padding:40px 28px}
+  .navlinks{display:none}
+}
+@media(max-width:560px){
+  .svc{grid-template-columns:1fr}.svc .item.featured{grid-column:span 1}
+  .proof{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .wall{height:470px;transform:scale(.86);transform-origin:top left;margin-bottom:-60px}
+  .hero-stats{gap:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.ticker .track,.eyebrow .dot{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="floor"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="https://geodm.us">AI<b>.</b>GEODM<b>.</b>US</a>
+    <nav class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#proof">Proof</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="btn small" href="https://calendly.com/hello-geodm/30min" target="_blank" rel="noopener">Book a Call ↗</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>GEODMUS — AI STUDIO</span>
+      <h1>WE HELP YOU<br>CREATE<br><span class="green">CONTENT.</span></h1>
+      <p class="sub">AI-powered content generation, websites, and automation for local businesses and creators — made by the same system running our own brands every day.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="https://calendly.com/hello-geodm/30min" target="_blank" rel="noopener">Start Creating →</a>
+        <a class="btn ghost" href="#proof">See What We Make</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num"><span data-count="65">0</span>K+</div><div class="lbl">views on one AI-made episode</div></div>
+        <div class="stat"><div class="num"><span data-count="4">0</span></div><div class="lbl">brands running in public</div></div>
+        <div class="stat"><div class="num"><span data-count="7">0</span>/7</div><div class="lbl">days a week, content shipping</div></div>
+      </div>
+    </div>
+
+    <div class="wall" aria-hidden="true">
+      <div class="card reel">
+        <span class="tag">▶ REEL</span>
+        <div class="views"><div class="n">65K+</div><div class="l">VIEWS · EP. 1</div></div>
+        <div class="play"></div>
+        <div class="cap"><div class="t">How I Feel The Lyrics</div><div class="s">AI video, line by line</div></div>
+      </div>
+      <div class="card wide">
+        <span class="tag">● AI GENERATED</span>
+        <div class="play"></div>
+        <div class="cap"><div class="t">Music Video</div><div class="s">Shot, edited &amp; captioned by the studio</div></div>
+      </div>
+      <div class="card graph">
+        <div class="gt">TOTAL VIEWS</div>
+        <div class="gn">65,811 <span>▲ growing</span></div>
+        <svg width="100%" height="86" viewBox="0 0 240 86" preserveAspectRatio="none">
+          <defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#00d25a" stop-opacity=".45"/><stop offset="1" stop-color="#00d25a" stop-opacity="0"/>
+          </linearGradient></defs>
+          <path d="M0,78 L34,72 L68,74 L102,58 L136,62 L170,40 L204,30 L240,8 L240,86 L0,86 Z" fill="url(#gf)"/>
+          <path d="M0,78 L34,72 L68,74 L102,58 L136,62 L170,40 L204,30 L240,8" fill="none" stroke="#00f068" stroke-width="2.5"/>
+          <circle cx="240" cy="8" r="4" fill="#00f068"/>
+        </svg>
+      </div>
+      <div class="card post">
+        <div class="ph"><div class="ava"></div><div><div class="h">yourbusiness</div><div class="m">Posted by GEODMUS</div></div></div>
+        <div class="img"></div>
+        <div class="row"><span>♥ <b>2,408</b></span><span>💬 <b>186</b></span><span>↗ <b>412</b></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="track" id="tickerTrack">
+    <span>CONTENT GENERATION <i>✦</i></span><span>WEBSITES <i>✦</i></span><span>BRAND IDENTITY <i>✦</i></span><span>AUTOMATION <i>✦</i></span><span>SOCIAL MEDIA <i>✦</i></span><span>E-COMMERCE <i>✦</i></span>
+  </div></div>
+
+  <!-- SERVICES -->
+  <section id="services"><div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Products &amp; Services</div>
+      <h2>WHAT WE <span class="green">MAKE</span></h2>
+      <p class="lede">This is the studio wing of Geo Digital Media — where the products and services live. Content generation up front, everything around it built to turn attention into customers.</p>
+    </div>
+    <div class="svc">
+      <div class="item featured reveal">
+        <div class="ic">🎬</div>
+        <h3>Content Generation</h3>
+        <p>Reels, posts, carousels, and short video made for your business — in your voice, on a schedule, every week. Faceless options if you never want to be on camera. This is the engine behind every brand below.</p>
+        <div class="price">SCOPED AT THE AUDIT <small>· you hear the number before anything starts</small></div>
+      </div>
+      <div class="item reveal">
+        <div class="ic">🌐</div>
+        <h3>Websites</h3>
+        <p>Fast, clean, and built to convert — with a contact form that actually lands in your inbox.</p>
+        <div class="price">FROM $1,200</div>
+      </div>
+      <div class="item reveal">
+        <div class="ic">🎨</div>
+        <h3>Brand Identity</h3>
+        <p>Logo, colors, and type — a look people recognize before they read a word.</p>
+        <div class="price">FROM $800</div>
+      </div>
+      <div class="item reveal">
+        <div class="ic">⚙️</div>
+        <h3>Automation</h3>
+        <p>Follow-ups, reminders, and booking handled for you, so no lead ever goes cold.</p>
+        <div class="price">FROM $600</div>
+      </div>
+      <div class="item reveal">
+        <div class="ic">📱</div>
+        <h3>Social Media Management</h3>
+        <p>Content, posting, and replies — managed end to end inside the Launchpad plan.</p>
+        <div class="price">$799<small>/mo · Launchpad</small></div>
+      </div>
+      <div class="item reveal">
+        <div class="ic">🛒</div>
+        <h3>E-Commerce</h3>
+        <p>A store that sells while you work — products, payments, and checkout handled.</p>
+        <div class="price">FROM $2,000</div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- PROOF -->
+  <section id="proof"><div class="wrap">
+    <div class="reveal">
+      <div class="kicker">The Proof</div>
+      <h2>DON'T TAKE OUR WORD.<br>TAKE OUR <span class="green">FEED.</span></h2>
+      <p class="lede">Every service above is running in public right now, on brands we own. No mockups, no borrowed logos — tap through and watch.</p>
+    </div>
+    <div class="proof">
+      <a class="p reveal" href="https://www.tiktok.com/@howifeelthelyrics_" target="_blank" rel="noopener">
+        <div class="big">65K<span>+</span></div>
+        <div class="name">How I Feel The Lyrics</div>
+        <p class="desc">AI video that visualizes a song line by line. Episode 1 passed 65,000 views on Meta and 25.9K on TikTok, with new episodes shipping weekly.</p>
+        <div class="role">The Content Engine ↗</div>
+      </a>
+      <div class="p reveal">
+        <div class="big">DAILY</div>
+        <div class="name">The Data Room</div>
+        <p class="desc">An NFL media brand shipping designed boards every day across Whop, Instagram, X, and Facebook — scouted, verified, and posted on schedule.</p>
+        <div class="role">The Distribution Engine</div>
+      </div>
+      <a class="p reveal" href="https://www.instagram.com/lux_arte/" target="_blank" rel="noopener">
+        <div class="big">470<span>+</span></div>
+        <div class="name">Luxe Arte</div>
+        <p class="desc">A curated art page posting matched grid rows on a guarded daily schedule — 470+ posts deep and still shipping.</p>
+        <div class="role">The Taste Engine ↗</div>
+      </a>
+      <a class="p reveal" href="https://geodm.us" target="_blank" rel="noopener">
+        <div class="big">24<span>/7</span></div>
+        <div class="name">GEODMUS</div>
+        <p class="desc">The site, the booking funnel, and the form that delivers the same minute. You're standing in the storefront right now.</p>
+        <div class="role">The Storefront Engine ↗</div>
+      </a>
+    </div>
+  </div></section>
+
+  <!-- PROCESS -->
+  <section id="process"><div class="wrap">
+    <div class="reveal">
+      <div class="kicker">How It Works</div>
+      <h2>SIMPLE ON <span class="green">PURPOSE</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h3>Audit</h3><p>Free. We look at what you have and find what's costing you customers.</p></div>
+      <div class="step reveal"><div class="n">02</div><h3>Create</h3><p>We make the content, site, or system — in your voice, for your customers.</p></div>
+      <div class="step reveal"><div class="n">03</div><h3>Approve</h3><p>Nothing posts or sends without your yes. Ever. You keep the keys.</p></div>
+      <div class="step reveal"><div class="n">04</div><h3>Grow</h3><p>It ships on schedule, every week, and you get the receipts.</p></div>
+    </div>
+  </div></section>
+
+  <!-- PRICING -->
+  <section id="pricing"><div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Pricing</div>
+      <h2>PUBLISHED. <span class="green">NO GAMES.</span></h2>
+      <p class="lede">The same prices on geodm.us — nothing invented for this page, nothing discounted in a DM.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan hot reveal">
+        <div class="pn">Launchpad — Most Popular</div>
+        <div class="pp">$799<small>/mo</small></div>
+        <ul>
+          <li>Content generation + social, managed</li>
+          <li>Posting on schedule, replies handled</li>
+          <li>You approve everything before it ships</li>
+          <li>You own every account and asset</li>
+        </ul>
+        <a class="btn" href="https://calendly.com/hello-geodm/30min" target="_blank" rel="noopener">Book the Free Audit</a>
+      </div>
+      <div class="plan reveal">
+        <div class="pn">Website Only</div>
+        <div class="pp">$1,200<small> from</small></div>
+        <ul>
+          <li>One-time build, no retainer</li>
+          <li>Contact form that actually delivers</li>
+          <li>Booking + payments wired in</li>
+          <li>Yours outright when it's done</li>
+        </ul>
+        <a class="btn ghost" href="https://geodm.us/pricing.html" target="_blank" rel="noopener">See Full Pricing</a>
+      </div>
+      <div class="plan reveal">
+        <div class="pn">Content Packages</div>
+        <div class="pp">CUSTOM</div>
+        <ul>
+          <li>Reels, posts &amp; carousels per month</li>
+          <li>Faceless options available</li>
+          <li>Scoped at the audit, priced up front</li>
+          <li>Results trigger the upgrade</li>
+        </ul>
+        <a class="btn ghost" href="mailto:hello@geodm.us">Ask Us Anything</a>
+      </div>
+    </div>
+    <p class="fine">Retainers: 3-month minimum, cancel after with 30 days' notice, no setup fees. Brand Identity from $800 · Automation from $600 · E-Commerce from $2,000 · Growth Engine $1,599/mo · Empire Mode $2,999/mo. Card and crypto accepted.</p>
+  </div></section>
+
+  <!-- FAQ -->
+  <section id="faq"><div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Questions</div>
+      <h2>BEFORE YOU <span class="green">ASK</span></h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Do I have to be on camera?</summary><p>No. Faceless content is our specialty — look at the proof above: not one of those brands shows a face, and they ship every day.</p></details>
+      <details><summary>Will anything post without me?</summary><p>Never. Every post and message waits for your approval. The system does the work; you keep the keys.</p></details>
+      <details><summary>What do I own?</summary><p>Everything — accounts, content, site, and data. If we ever part ways, it all stays with you.</p></details>
+      <details><summary>How fast can we start?</summary><p>Audit this week, first content inside two weeks of yes. The audit is free and takes 30 minutes.</p></details>
+    </div>
+  </div></section>
+
+  <!-- FINAL CTA -->
+  <div class="wrap">
+    <div class="final reveal">
+      <div>
+        <div class="kicker">Ready When You Are</div>
+        <h2>geo<br>dm <span class="green">us.</span></h2>
+        <p class="lede">One free audit. We'll show you what we'd make, what it costs, and the proof it works. Then you decide.</p>
+        <a class="btn" href="https://calendly.com/hello-geodm/30min" target="_blank" rel="noopener">Book the Free Audit →</a>
+        <p class="fine" style="margin-top:18px">Or write us: <a href="mailto:hello@geodm.us" style="color:var(--green);font-weight:700">hello@geodm.us</a></p>
+      </div>
+      <form id="leadForm">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="text" name="business" placeholder="Business name">
+        <input type="email" name="email" placeholder="Email" required>
+        <textarea name="message" placeholder="What do you want to create?"></textarea>
+        <button class="btn" type="submit" style="justify-content:center">Send It →</button>
+        <div class="formmsg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap foot">
+  <div>© 2026 Geo Digital Media · Lansing, IL · <a href="mailto:hello@geodm.us">hello@geodm.us</a></div>
+  <div><a href="https://geodm.us">geodm.us</a> · <a href="https://geodm.us/pricing.html">Pricing</a> · <a href="https://calendly.com/hello-geodm/30min" target="_blank" rel="noopener">Book a Call</a></div>
+</div></footer>
+
+<script>
+// ticker: duplicate track for seamless crawl
+var t=document.getElementById('tickerTrack');t.innerHTML+=t.innerHTML;
+// reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+// count-up hero stats
+document.querySelectorAll('[data-count]').forEach(function(el){
+  var target=+el.dataset.count,start=null;
+  function tick(ts){if(!start)start=ts;var p=Math.min((ts-start)/1400,1);
+    el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+    if(p<1)requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
+});
+// lead form -> verified direct-Gmail endpoint, mailto fallback
+document.getElementById('leadForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var f=ev.target,msg=document.getElementById('formMsg');
+  msg.textContent='Sending…';
+  var data={name:f.name.value,business:f.business.value,email:f.email.value,message:f.message.value,
+    _subject:'AI Studio lead — '+f.name.value};
+  fetch('https://formsubmit.co/ajax/geodmus@gmail.com',{method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(data)})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(function(){msg.textContent='Got it — we reply within one business day. Talk soon.';f.reset();})
+  .catch(function(){msg.innerHTML='That didn\'t go through — email us at <a href="mailto:hello@geodm.us" style="color:var(--green);font-weight:700">hello@geodm.us</a> and we\'ll take it from there.';});
+});
+</script>
+</body>
+</html>
