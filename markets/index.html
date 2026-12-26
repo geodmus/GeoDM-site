@@ -64,7 +64,7 @@ h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,7.6vw,100px);line-he
 .pill b{color:var(--ink)} .pill .live{color:var(--green);font-weight:800}
 /* hero game */
 .herogame{margin:34px 0 8px;border:1px solid var(--line);border-radius:26px;overflow:hidden;position:relative;
-  background:linear-gradient(100deg,var(--awaybg) 0%,rgba(7,8,7,.92) 46%,rgba(7,8,7,.92) 54%,var(--homebg) 100%)}
+  background:radial-gradient(560px 340px at 12% 30%,var(--awaybg),transparent 70%),radial-gradient(560px 340px at 88% 30%,var(--homebg),transparent 70%),linear-gradient(100deg,var(--awaybg) 0%,rgba(7,8,7,.94) 46%,rgba(7,8,7,.94) 54%,var(--homebg) 100%)}
 .herogame .inner{padding:38px 40px 30px;position:relative}
 .hg-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 .hg-tag{font-size:11.5px;font-weight:800;letter-spacing:.2em;color:var(--gold)}
@@ -155,9 +155,23 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;color:var(--mut);fon
 .foot a:hover{color:var(--green)}
 @media(max-width:900px){
   .grid{grid-template-columns:1fr}.howto{grid-template-columns:1fr}.navlinks{display:none}
-  .final{padding:38px 26px}.herogame .inner{padding:26px 20px}
-  .hg-prices{grid-template-columns:1fr}.gapmedal{margin:0 auto}
-  .brow{grid-template-columns:1.6fr 1fr 1fr .8fr}.brow .hide-m{display:none}
+  .final{padding:38px 26px}.herogame .inner{padding:26px 18px 22px}
+  .hero{padding-top:36px}
+  .hg-team .name{font-size:58px}
+  .hg-team .city{font-size:10.5px;letter-spacing:.26em}
+  .hg-vs{font-size:30px}
+  .tug{height:40px}
+  .hg-prices{grid-template-columns:1fr 1fr;position:relative;gap:12px}
+  .hg-panel{padding:14px 14px}
+  .hg-panel .big{font-size:42px}
+  .gapmedal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;z-index:2}
+  .gapmedal .n{font-size:27px}
+  .countdown{font-size:20px}
+  .brow{grid-template-columns:1.35fr .82fr .82fr .82fr .55fr;gap:8px;padding:13px 14px}
+  .brow .match{font-size:13.5px}
+  .brow .cell{font-size:14px}
+  .brow.head{font-size:9.5px;letter-spacing:.1em}
+  .boardhead h2{font-size:44px}
 }
 @media(prefers-reduced-motion:reduce){.ticker .track{animation:none}.eyebrow .dot{animation:none}}
 </style>
