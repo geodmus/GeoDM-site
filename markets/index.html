@@ -175,6 +175,20 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;color:var(--mut);fon
   .boardhead h2{font-size:44px}
 }
 @media(prefers-reduced-motion:reduce){.ticker .track{animation:none}.eyebrow .dot{animation:none}}
+
+/* broadcast furniture */
+.hg-rec{font-size:13px;letter-spacing:.18em;color:var(--mut);font-weight:700;margin-top:2px}
+.hg-team.right .hg-rec{text-align:right}
+.furniture{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.furn{flex:1;min-width:120px;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center}
+.furn .fl{font-size:10.5px;letter-spacing:.22em;color:var(--mut);font-weight:700}
+.furn .fv{font-family:Bebas Neue,sans-serif;font-size:30px;line-height:1.1;color:var(--ink)}
+.furn .fv.gold{color:var(--gold)}
+.spark{width:100%;height:44px;display:block;margin-top:6px}
+@keyframes flashUp{0%{color:#00f068;text-shadow:0 0 18px rgba(0,240,104,.8)}100%{}}
+@keyframes flashDn{0%{color:#ff4d5e;text-shadow:0 0 18px rgba(255,77,94,.8)}100%{}}
+.flash-up{animation:flashUp 1.2s ease-out}
+.flash-dn{animation:flashDn 1.2s ease-out}
 </style>
 </head>
 <body>
@@ -255,757 +269,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;color:var(--mut);fon
 </div></footer>
 
 <script>
-var SNAPSHOT = {
- "generated": "2026-12-26T04:35:46.538256+00:00",
- "games": [
-  {
-   "event": "KXNFLGAME-26DEC26CININD",
-   "kickoff": "2026-12-27T00:30:00Z",
-   "away": "CIN",
-   "home": "IND",
-   "awayName": "Cincinnati Bengals",
-   "homeName": "Indianapolis Colts",
-   "kalshi": {
-    "away": {
-     "bid": 0.78,
-     "ask": 0.79
-    },
-    "home": {
-     "bid": 0.21,
-     "ask": 0.22
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec26cinind"
-   },
-   "date": "2026-12-27",
-   "datePrev": "2026-12-26",
-   "polymarket": {
-    "slug": "nfl-cin-ind-2026-12-27",
-    "away": 0.795,
-    "home": 0.205,
-    "url": "https://polymarket.com/event/nfl-cin-ind-2026-12-27"
-   }
-  },
-  {
-   "event": "KXNFLGAME-26DEC26WASMIN",
-   "kickoff": "2026-12-27T04:00:00Z",
-   "away": "WAS",
-   "home": "MIN",
-   "awayName": "Washington Commanders",
-   "homeName": "Minnesota Vikings",
-   "kalshi": {
-    "away": {
-     "bid": 0.24,
-     "ask": 0.25
-    },
-    "home": {
-     "bid": 0.75,
-     "ask": 0.76
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec26wasmin"
-   },
-   "date": "2026-12-27",
-   "datePrev": "2026-12-26",
-   "polymarket": {
-    "slug": "nfl-was-min-2026-12-27",
-    "away": 0.245,
-    "home": 0.755,
-    "url": "https://polymarket.com/event/nfl-was-min-2026-12-27"
-   }
-  },
-  {
-   "event": "KXNFLGAME-26DEC27CARPIT",
-   "kickoff": "2026-12-27T21:00:00Z",
-   "away": "CAR",
-   "home": "PIT",
-   "awayName": "Carolina Panthers",
-   "homeName": "Pittsburgh Steelers",
-   "kalshi": {
-    "away": {
-     "bid": 0.59,
-     "ask": 0.6
-    },
-    "home": {
-     "bid": 0.4,
-     "ask": 0.41
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27carpit"
-   },
-   "date": "2026-12-27",
-   "datePrev": "2026-12-26",
-   "polymarket": {
-    "slug": "nfl-car-pit-2026-12-27",
-    "away": 0.595,
-    "home": 0.405,
-    "url": "https://polymarket.com/event/nfl-car-pit-2026-12-27"
-   }
-  },
-  {
-   "event": "KXNFLGAME-26DEC27TBATL",
-   "kickoff": "2026-12-27T21:00:00Z",
-   "away": "TB",
-   "home": "ATL",
-   "awayName": "Tampa Bay Buccaneers",
-   "homeName": "Atlanta Falcons",
-   "kalshi": {
-    "away": {
-     "bid": 0.6,
-     "ask": 0.61
-    },
-    "home": {
-     "bid": 0.39,
-     "ask": 0.4
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27tbatl"
-   },
-   "date": "2026-12-27",
-   "datePrev": "2026-12-26",
-   "polymarket": {
-    "slug": "nfl-tb-atl-2026-12-27",
-    "away": 0.605,
-    "home": 0.395,
-    "url": "https://polymarket.com/event/nfl-tb-atl-2026-12-27"
-   }
-  },
-  {
-   "event": "KXNFLGAME-26DEC27NENYJ",
-   "kickoff": "2026-12-27T21:00:00Z",
-   "away": "NE",
-   "home": "NYJ",
-   "awayName": "New England Patriots",
-   "homeName": "New York Jets",
-   "kalshi": {
-    "away": {
-     "bid": 0.41,
-     "ask": 0.42
-    },
-    "home": {
-     "bid": 0.57,
-     "ask": 0.58
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27nenyj"
-   },
-   "date": "2026-12-27",
-   "datePrev": "2026-12-26",
-   "polymarket": {
-    "slug": "nfl-ne-nyj-2026-12-27",
-    "away": 0.425,
-    "home": 0.575,
-    "url": "https://polymarket.com/event/nfl-ne-nyj-2026-12-27"
-   }
-  },
-  {
-   "event": "KXNFLGAME-26DEC27LACMIA",
-   "kickoff": "2026-12-27T21:00:00Z",
-   "away": "LAC",
-   "home": "MIA",
-   "awayName": "Los Angeles Chargers",
-   "homeName": "Miami Dolphins",
-   "kalshi": {
-    "away": {
-     "bid": 0.66,
-     "ask": 0.67
-    },
-    "home": {
-     "bid": 0.32,
-     "ask": 0.33
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27lacmia"
-   },
-   "date": "2026-12-27",
-   "datePrev": "2026-12-26",
-   "polymarket": {
-    "slug": "nfl-lac-mia-2026-12-27",
-    "away": 0.665,
-    "home": 0.335,
-    "url": "https://polymarket.com/event/nfl-lac-mia-2026-12-27"
-   }
-  },
-  {
-   "event": "KXNFLGAME-26DEC27CLEBAL",
-   "kickoff": "2026-12-27T21:00:00Z",
-   "away": "CLE",
-   "home": "BAL",
-   "awayName": "Cleveland Browns",
-   "homeName": "Baltimore Ravens",
-   "kalshi": {
-    "away": {
-     "bid": 0.38,
-     "ask": 0.39
-    },
-    "home": {
-     "bid": 0.6,
-     "ask": 0.61
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27clebal"
-   },
-   "date": "2026-12-27",
-   "datePrev": "2026-12-26",
-   "polymarket": {
-    "slug": "nfl-cle-bal-2026-12-27",
-    "away": 0.385,
-    "home": 0.615,
-    "url": "https://polymarket.com/event/nfl-cle-bal-2026-12-27"
-   }
-  },
-  {
-   "event": "KXNFLGAME-26DEC27ARINO",
-   "kickoff": "2026-12-27T21:00:00Z",
-   "away": "ARI",
-   "home": "NO",
-   "awayName": "Arizona Cardinals",
-   "homeName": "New Orleans Saints",
-   "kalshi": {
-    "away": {
-     "bid": 0.27,
-     "ask": 0.29
-    },
-    "home": {
-     "bid": 0.72,
-     "ask": 0.73
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27arino"
-   },
-   "date": "2026-12-27",
-   "datePrev": "2026-12-26",
-   "polymarket": {
-    "slug": "nfl-ari-no-2026-12-27",
-    "away": 0.285,
-    "home": 0.715,
-    "url": "https://polymarket.com/event/nfl-ari-no-2026-12-27"
-   }
-  },
-  {
-   "event": "KXNFLGAME-26DEC27TENLV",
-   "kickoff": "2026-12-28T00:05:00Z",
-   "away": "TEN",
-   "home": "LV",
-   "awayName": "Tennessee Titans",
-   "homeName": "Las Vegas Raiders",
-   "kalshi": {
-    "away": {
-     "bid": 0.41,
-     "ask": 0.42
-    },
-    "home": {
-     "bid": 0.59,
-     "ask": 0.6
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27tenlv"
-   },
-   "date": "2026-12-28",
-   "datePrev": "2026-12-27",
-   "polymarket": {
-    "slug": "nfl-ten-lv-2026-12-27",
-    "away": 0.405,
-    "home": 0.595,
-    "url": "https://polymarket.com/event/nfl-ten-lv-2026-12-27"
-   }
-  },
-  {
-   "event": "KXNFLGAME-26DEC27SFKC",
-   "kickoff": "2026-12-28T00:25:00Z",
-   "away": "SF",
-   "home": "KC",
-   "awayName": "San Francisco 49ers",
-   "homeName": "Kansas City Chiefs",
-   "kalshi": {
-    "away": {
-     "bid": 0.6,
-     "ask": 0.61
-    },
-    "home": {
-     "bid": 0.39,
-     "ask": 0.4
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27sfkc"
-   },
-   "date": "2026-12-28",
-   "datePrev": "2026-12-27",
-   "polymarket": {
-    "slug": "nfl-sf-kc-2026-12-27",
-    "away": 0.595,
-    "home": 0.405,
-    "url": "https://polymarket.com/event/nfl-sf-kc-2026-12-27"
-   }
-  },
-  {
-   "event": "KXNFLGAME-26DEC27JACDAL",
-   "kickoff": "2026-12-28T04:20:00Z",
-   "away": "JAC",
-   "home": "DAL",
-   "awayName": "Jacksonville Jaguars",
-   "homeName": "Dallas Cowboys",
-   "kalshi": {
-    "away": {
-     "bid": 0.65,
-     "ask": 0.66
-    },
-    "home": {
-     "bid": 0.34,
-     "ask": 0.35
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27jacdal"
-   },
-   "date": "2026-12-28",
-   "datePrev": "2026-12-27",
-   "polymarket": {
-    "slug": "nfl-jax-dal-2026-12-28",
-    "away": 0.655,
-    "home": 0.345,
-    "url": "https://polymarket.com/event/nfl-jax-dal-2026-12-28"
-   }
-  },
-  {
-   "event": "KXNFLGAME-26DEC28NYGDET",
-   "kickoff": "2026-12-29T04:15:00Z",
-   "away": "NYG",
-   "home": "DET",
-   "awayName": "New York Giants",
-   "homeName": "Detroit Lions",
-   "kalshi": {
-    "away": {
-     "bid": 0.28,
-     "ask": 0.29
-    },
-    "home": {
-     "bid": 0.71,
-     "ask": 0.72
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec28nygdet"
-   },
-   "date": "2026-12-29",
-   "datePrev": "2026-12-28",
-   "polymarket": {
-    "slug": "nfl-nyg-det-2026-12-29",
-    "away": 0.285,
-    "home": 0.715,
-    "url": "https://polymarket.com/event/nfl-nyg-det-2026-12-29"
-   }
-  },
-  {
-   "event": "KXNFLGAME-26DEC31BALCIN",
-   "kickoff": "2027-01-01T04:15:00Z",
-   "away": "BAL",
-   "home": "CIN",
-   "awayName": "Baltimore Ravens",
-   "homeName": "Cincinnati Bengals",
-   "kalshi": {
-    "away": {
-     "bid": 0.26,
-     "ask": 0.28
-    },
-    "home": {
-     "bid": 0.72,
-     "ask": 0.74
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec31balcin"
-   },
-   "date": "2027-01-01",
-   "datePrev": "2026-12-31",
-   "polymarket": {
-    "slug": "nfl-bal-cin-2027-01-01",
-    "away": 0.27,
-    "home": 0.73,
-    "url": "https://polymarket.com/event/nfl-bal-cin-2027-01-01"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN02WASJAC",
-   "kickoff": "2027-01-03T00:30:00Z",
-   "away": "WAS",
-   "home": "JAC",
-   "awayName": "Washington Commanders",
-   "homeName": "Jacksonville Jaguars",
-   "kalshi": {
-    "away": {
-     "bid": 0.22,
-     "ask": 0.24
-    },
-    "home": {
-     "bid": 0.77,
-     "ask": 0.79
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan02wasjac"
-   },
-   "date": "2027-01-03",
-   "datePrev": "2027-01-02",
-   "polymarket": null
-  },
-  {
-   "event": "KXNFLGAME-27JAN02KCLAC",
-   "kickoff": "2027-01-03T04:00:00Z",
-   "away": "KC",
-   "home": "LAC",
-   "awayName": "Kansas City Chiefs",
-   "homeName": "Los Angeles Chargers",
-   "kalshi": {
-    "away": {
-     "bid": 0.79,
-     "ask": 0.81
-    },
-    "home": {
-     "bid": 0.2,
-     "ask": 0.21
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan02kclac"
-   },
-   "date": "2027-01-03",
-   "datePrev": "2027-01-02",
-   "polymarket": {
-    "slug": "nfl-kc-lac-2027-01-03",
-    "away": 0.8,
-    "home": 0.2,
-    "url": "https://polymarket.com/event/nfl-kc-lac-2027-01-03"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN03LARTB",
-   "kickoff": "2027-01-03T21:00:00Z",
-   "away": "LAR",
-   "home": "TB",
-   "awayName": "Los Angeles Rams",
-   "homeName": "Tampa Bay Buccaneers",
-   "kalshi": {
-    "away": {
-     "bid": 0.63,
-     "ask": 0.65
-    },
-    "home": {
-     "bid": 0.35,
-     "ask": 0.37
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03lartb"
-   },
-   "date": "2027-01-03",
-   "datePrev": "2027-01-02",
-   "polymarket": null
-  },
-  {
-   "event": "KXNFLGAME-27JAN03MINNYJ",
-   "kickoff": "2027-01-03T21:00:00Z",
-   "away": "MIN",
-   "home": "NYJ",
-   "awayName": "Minnesota Vikings",
-   "homeName": "New York Jets",
-   "kalshi": {
-    "away": {
-     "bid": 0.63,
-     "ask": 0.66
-    },
-    "home": {
-     "bid": 0.34,
-     "ask": 0.37
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03minnyj"
-   },
-   "date": "2027-01-03",
-   "datePrev": "2027-01-02",
-   "polymarket": {
-    "slug": "nfl-min-nyj-2027-01-03",
-    "away": 0.64,
-    "home": 0.36,
-    "url": "https://polymarket.com/event/nfl-min-nyj-2027-01-03"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN03BUFMIA",
-   "kickoff": "2027-01-03T21:00:00Z",
-   "away": "BUF",
-   "home": "MIA",
-   "awayName": "Buffalo Bills",
-   "homeName": "Miami Dolphins",
-   "kalshi": {
-    "away": {
-     "bid": 0.9,
-     "ask": 0.91
-    },
-    "home": {
-     "bid": 0.09,
-     "ask": 0.1
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03bufmia"
-   },
-   "date": "2027-01-03",
-   "datePrev": "2027-01-02",
-   "polymarket": {
-    "slug": "nfl-buf-mia-2027-01-03",
-    "away": 0.905,
-    "home": 0.095,
-    "url": "https://polymarket.com/event/nfl-buf-mia-2027-01-03"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN03INDCLE",
-   "kickoff": "2027-01-03T21:00:00Z",
-   "away": "IND",
-   "home": "CLE",
-   "awayName": "Indianapolis Colts",
-   "homeName": "Cleveland Browns",
-   "kalshi": {
-    "away": {
-     "bid": 0.27,
-     "ask": 0.32
-    },
-    "home": {
-     "bid": 0.68,
-     "ask": 0.72
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03indcle"
-   },
-   "date": "2027-01-03",
-   "datePrev": "2027-01-02",
-   "polymarket": {
-    "slug": "nfl-ind-cle-2027-01-03",
-    "away": 0.295,
-    "home": 0.705,
-    "url": "https://polymarket.com/event/nfl-ind-cle-2027-01-03"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN03SEACAR",
-   "kickoff": "2027-01-03T21:00:00Z",
-   "away": "SEA",
-   "home": "CAR",
-   "awayName": "Seattle Seahawks",
-   "homeName": "Carolina Panthers",
-   "kalshi": {
-    "away": {
-     "bid": 0.67,
-     "ask": 0.68
-    },
-    "home": {
-     "bid": 0.32,
-     "ask": 0.33
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03seacar"
-   },
-   "date": "2027-01-03",
-   "datePrev": "2027-01-02",
-   "polymarket": {
-    "slug": "nfl-sea-car-2027-01-03",
-    "away": 0.675,
-    "home": 0.325,
-    "url": "https://polymarket.com/event/nfl-sea-car-2027-01-03"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN03NOATL",
-   "kickoff": "2027-01-03T21:00:00Z",
-   "away": "NO",
-   "home": "ATL",
-   "awayName": "New Orleans Saints",
-   "homeName": "Atlanta Falcons",
-   "kalshi": {
-    "away": {
-     "bid": 0.45,
-     "ask": 0.48
-    },
-    "home": {
-     "bid": 0.51,
-     "ask": 0.54
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03noatl"
-   },
-   "date": "2027-01-03",
-   "datePrev": "2027-01-02",
-   "polymarket": {
-    "slug": "nfl-no-atl-2027-01-03",
-    "away": 0.465,
-    "home": 0.535,
-    "url": "https://polymarket.com/event/nfl-no-atl-2027-01-03"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN03PITTEN",
-   "kickoff": "2027-01-03T21:00:00Z",
-   "away": "PIT",
-   "home": "TEN",
-   "awayName": "Pittsburgh Steelers",
-   "homeName": "Tennessee Titans",
-   "kalshi": {
-    "away": {
-     "bid": 0.54,
-     "ask": 0.56
-    },
-    "home": {
-     "bid": 0.44,
-     "ask": 0.48
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03pitten"
-   },
-   "date": "2027-01-03",
-   "datePrev": "2027-01-02",
-   "polymarket": {
-    "slug": "nfl-pit-ten-2027-01-03",
-    "away": 0.545,
-    "home": 0.455,
-    "url": "https://polymarket.com/event/nfl-pit-ten-2027-01-03"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN03NYGDAL",
-   "kickoff": "2027-01-03T21:00:00Z",
-   "away": "NYG",
-   "home": "DAL",
-   "awayName": "New York Giants",
-   "homeName": "Dallas Cowboys",
-   "kalshi": {
-    "away": {
-     "bid": 0.45,
-     "ask": 0.47
-    },
-    "home": {
-     "bid": 0.53,
-     "ask": 0.55
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03nygdal"
-   },
-   "date": "2027-01-03",
-   "datePrev": "2027-01-02",
-   "polymarket": {
-    "slug": "nfl-nyg-dal-2027-01-03",
-    "away": 0.45,
-    "home": 0.55,
-    "url": "https://polymarket.com/event/nfl-nyg-dal-2027-01-03"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN03LVARI",
-   "kickoff": "2027-01-04T00:05:00Z",
-   "away": "LV",
-   "home": "ARI",
-   "awayName": "Las Vegas Raiders",
-   "homeName": "Arizona Cardinals",
-   "kalshi": {
-    "away": {
-     "bid": 0.6,
-     "ask": 0.64
-    },
-    "home": {
-     "bid": 0.37,
-     "ask": 0.39
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03lvari"
-   },
-   "date": "2027-01-04",
-   "datePrev": "2027-01-03",
-   "polymarket": {
-    "slug": "nfl-lv-ari-2027-01-03",
-    "away": 0.62,
-    "home": 0.38,
-    "url": "https://polymarket.com/event/nfl-lv-ari-2027-01-03"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN03DETCHI",
-   "kickoff": "2027-01-04T00:25:00Z",
-   "away": "DET",
-   "home": "CHI",
-   "awayName": "Detroit Lions",
-   "homeName": "Chicago Bears",
-   "kalshi": {
-    "away": {
-     "bid": 0.37,
-     "ask": 0.38
-    },
-    "home": {
-     "bid": 0.63,
-     "ask": 0.64
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03detchi"
-   },
-   "date": "2027-01-04",
-   "datePrev": "2027-01-03",
-   "polymarket": {
-    "slug": "nfl-det-chi-2027-01-03",
-    "away": 0.375,
-    "home": 0.625,
-    "url": "https://polymarket.com/event/nfl-det-chi-2027-01-03"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN03DENNE",
-   "kickoff": "2027-01-04T04:20:00Z",
-   "away": "DEN",
-   "home": "NE",
-   "awayName": "Denver Broncos",
-   "homeName": "New England Patriots",
-   "kalshi": {
-    "away": {
-     "bid": 0.59,
-     "ask": 0.61
-    },
-    "home": {
-     "bid": 0.4,
-     "ask": 0.41
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03denne"
-   },
-   "date": "2027-01-04",
-   "datePrev": "2027-01-03",
-   "polymarket": {
-    "slug": "nfl-den-ne-2027-01-03",
-    "away": 0.59,
-    "home": 0.41,
-    "url": "https://polymarket.com/event/nfl-den-ne-2027-01-03"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN03PHISF",
-   "kickoff": "2027-01-04T04:20:00Z",
-   "away": "PHI",
-   "home": "SF",
-   "awayName": "Philadelphia Eagles",
-   "homeName": "San Francisco 49ers",
-   "kalshi": {
-    "away": {
-     "bid": 0.09,
-     "ask": 0.1
-    },
-    "home": {
-     "bid": 0.9,
-     "ask": 0.91
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03phisf"
-   },
-   "date": "2027-01-04",
-   "datePrev": "2027-01-03",
-   "polymarket": {
-    "slug": "nfl-phi-sf-2027-01-04",
-    "away": 0.09,
-    "home": 0.91,
-    "url": "https://polymarket.com/event/nfl-phi-sf-2027-01-04"
-   }
-  },
-  {
-   "event": "KXNFLGAME-27JAN04HOUGB",
-   "kickoff": "2027-01-05T04:15:00Z",
-   "away": "HOU",
-   "home": "GB",
-   "awayName": "Houston Texans",
-   "homeName": "Green Bay Packers",
-   "kalshi": {
-    "away": {
-     "bid": 0.31,
-     "ask": 0.34
-    },
-    "home": {
-     "bid": 0.67,
-     "ask": 0.69
-    },
-    "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan04hougb"
-   },
-   "date": "2027-01-05",
-   "datePrev": "2027-01-04",
-   "polymarket": {
-    "slug": "nfl-hou-gb-2027-01-05",
-    "away": 0.325,
-    "home": 0.675,
-    "url": "https://polymarket.com/event/nfl-hou-gb-2027-01-05"
-   }
-  }
- ]
-};
+var SNAPSHOT = {"generated": "2026-12-27T06:41:42.043356+00:00", "games": [{"event": "KXNFLGAME-26DEC27CARPIT", "kickoff": "2026-12-27T21:00:00Z", "away": "CAR", "home": "PIT", "awayName": "Carolina Panthers", "homeName": "Pittsburgh Steelers", "kalshi": {"away": {"bid": 0.59, "ask": 0.6}, "home": {"bid": 0.4, "ask": 0.41}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27carpit"}, "date": "2026-12-27", "datePrev": "2026-12-26", "polymarket": {"slug": "nfl-car-pit-2026-12-27", "away": 0.595, "home": 0.405, "url": "https://polymarket.com/event/nfl-car-pit-2026-12-27", "volume": 311201.486992, "spread": {"label": "Panthers (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "694428330689786925339285183621945758076829705795014769815612994555134083072"}}, {"event": "KXNFLGAME-26DEC27TBATL", "kickoff": "2026-12-27T21:00:00Z", "away": "TB", "home": "ATL", "awayName": "Tampa Bay Buccaneers", "homeName": "Atlanta Falcons", "kalshi": {"away": {"bid": 0.61, "ask": 0.63}, "home": {"bid": 0.37, "ask": 0.38}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27tbatl"}, "date": "2026-12-27", "datePrev": "2026-12-26", "polymarket": {"slug": "nfl-tb-atl-2026-12-27", "away": 0.615, "home": 0.385, "url": "https://polymarket.com/event/nfl-tb-atl-2026-12-27", "volume": 241885.724311, "spread": {"label": "Buccaneers (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "628076419611314102379605940169221251526965969463649108724084927505092313088"}}, {"event": "KXNFLGAME-26DEC27NENYJ", "kickoff": "2026-12-27T21:00:00Z", "away": "NE", "home": "NYJ", "awayName": "New England Patriots", "homeName": "New York Jets", "kalshi": {"away": {"bid": 0.44, "ask": 0.45}, "home": {"bid": 0.56, "ask": 0.57}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27nenyj"}, "date": "2026-12-27", "datePrev": "2026-12-26", "polymarket": {"slug": "nfl-ne-nyj-2026-12-27", "away": 0.435, "home": 0.565, "url": "https://polymarket.com/event/nfl-ne-nyj-2026-12-27", "volume": 376091.210438, "spread": {"label": "Patriots (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "526041164281682255391311027019876050091104891253965362807650932738995781632"}}, {"event": "KXNFLGAME-26DEC27LACMIA", "kickoff": "2026-12-27T21:00:00Z", "away": "LAC", "home": "MIA", "awayName": "Los Angeles Chargers", "homeName": "Miami Dolphins", "kalshi": {"away": {"bid": 0.66, "ask": 0.67}, "home": {"bid": 0.33, "ask": 0.34}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27lacmia"}, "date": "2026-12-27", "datePrev": "2026-12-26", "polymarket": {"slug": "nfl-lac-mia-2026-12-27", "away": 0.675, "home": 0.325, "url": "https://polymarket.com/event/nfl-lac-mia-2026-12-27", "volume": 36672.518713, "spread": {"label": "Chargers (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "567814137547761696375201380400633654701592532387776288076503831343941025792"}}, {"event": "KXNFLGAME-26DEC27CLEBAL", "kickoff": "2026-12-27T21:00:00Z", "away": "CLE", "home": "BAL", "awayName": "Cleveland Browns", "homeName": "Baltimore Ravens", "kalshi": {"away": {"bid": 0.4, "ask": 0.41}, "home": {"bid": 0.59, "ask": 0.6}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27clebal"}, "date": "2026-12-27", "datePrev": "2026-12-26", "polymarket": {"slug": "nfl-cle-bal-2026-12-27", "away": 0.405, "home": 0.595, "url": "https://polymarket.com/event/nfl-cle-bal-2026-12-27", "volume": 211416.5583, "spread": {"label": "Browns (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "818604551766849822424173818891007835988697976590431936929351849874873647104"}}, {"event": "KXNFLGAME-26DEC27ARINO", "kickoff": "2026-12-27T21:00:00Z", "away": "ARI", "home": "NO", "awayName": "Arizona Cardinals", "homeName": "New Orleans Saints", "kalshi": {"away": {"bid": 0.26, "ask": 0.27}, "home": {"bid": 0.73, "ask": 0.74}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27arino"}, "date": "2026-12-27", "datePrev": "2026-12-26", "polymarket": {"slug": "nfl-ari-no-2026-12-27", "away": 0.265, "home": 0.735, "url": "https://polymarket.com/event/nfl-ari-no-2026-12-27", "volume": 99496.303011, "spread": {"label": "Cardinals (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "684749165106969656465816570580486066921520261241825243458077593560797937664"}}, {"event": "KXNFLGAME-26DEC27TENLV", "kickoff": "2026-12-28T00:05:00Z", "away": "TEN", "home": "LV", "awayName": "Tennessee Titans", "homeName": "Las Vegas Raiders", "kalshi": {"away": {"bid": 0.4, "ask": 0.41}, "home": {"bid": 0.59, "ask": 0.6}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27tenlv"}, "date": "2026-12-28", "datePrev": "2026-12-27", "polymarket": {"slug": "nfl-ten-lv-2026-12-27", "away": 0.405, "home": 0.595, "url": "https://polymarket.com/event/nfl-ten-lv-2026-12-27", "volume": 27149.542151, "spread": {"label": "Titans (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "617402179954540709414857491745146602478358870380024315878081651649036681216"}}, {"event": "KXNFLGAME-26DEC27SFKC", "kickoff": "2026-12-28T00:25:00Z", "away": "SF", "home": "KC", "awayName": "San Francisco 49ers", "homeName": "Kansas City Chiefs", "kalshi": {"away": {"bid": 0.58, "ask": 0.59}, "home": {"bid": 0.41, "ask": 0.42}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27sfkc"}, "date": "2026-12-28", "datePrev": "2026-12-27", "polymarket": {"slug": "nfl-sf-kc-2026-12-27", "away": 0.585, "home": 0.415, "url": "https://polymarket.com/event/nfl-sf-kc-2026-12-27", "volume": 199360.736466, "spread": {"label": "49ers (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "614426332741756445022994681737333569229183614615221541418834296505532153856"}}, {"event": "KXNFLGAME-26DEC27JACDAL", "kickoff": "2026-12-28T04:20:00Z", "away": "JAC", "home": "DAL", "awayName": "Jacksonville Jaguars", "homeName": "Dallas Cowboys", "kalshi": {"away": {"bid": 0.63, "ask": 0.64}, "home": {"bid": 0.36, "ask": 0.37}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec27jacdal"}, "date": "2026-12-28", "datePrev": "2026-12-27", "polymarket": {"slug": "nfl-jax-dal-2026-12-28", "away": 0.635, "home": 0.365, "url": "https://polymarket.com/event/nfl-jax-dal-2026-12-28", "volume": 106507.408758, "spread": {"label": "Jaguars (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "738060651908879734899805172566315328028447621523727638319514169347642753024"}}, {"event": "KXNFLGAME-26DEC28NYGDET", "kickoff": "2026-12-29T04:15:00Z", "away": "NYG", "home": "DET", "awayName": "New York Giants", "homeName": "Detroit Lions", "kalshi": {"away": {"bid": 0.28, "ask": 0.29}, "home": {"bid": 0.71, "ask": 0.72}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec28nygdet"}, "date": "2026-12-29", "datePrev": "2026-12-28", "polymarket": {"slug": "nfl-nyg-det-2026-12-29", "away": 0.285, "home": 0.715, "url": "https://polymarket.com/event/nfl-nyg-det-2026-12-29", "volume": 17326.170473, "spread": {"label": "Giants (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "694545761591953157949540145992896273014412040537329347087089612966997262336"}}, {"event": "KXNFLGAME-26DEC31BALCIN", "kickoff": "2027-01-01T04:15:00Z", "away": "BAL", "home": "CIN", "awayName": "Baltimore Ravens", "homeName": "Cincinnati Bengals", "kalshi": {"away": {"bid": 0.24, "ask": 0.26}, "home": {"bid": 0.75, "ask": 0.76}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-26dec31balcin"}, "date": "2027-01-01", "datePrev": "2026-12-31", "polymarket": {"slug": "nfl-bal-cin-2027-01-01", "away": 0.235, "home": 0.765, "url": "https://polymarket.com/event/nfl-bal-cin-2027-01-01", "volume": 9471.723745, "spread": {"label": "Ravens (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "642444766772106838207450338882128378839939441617103581085086801194490265600"}}, {"event": "KXNFLGAME-27JAN02WASJAC", "kickoff": "2027-01-03T00:30:00Z", "away": "WAS", "home": "JAC", "awayName": "Washington Commanders", "homeName": "Jacksonville Jaguars", "kalshi": {"away": {"bid": 0.25, "ask": 0.26}, "home": {"bid": 0.73, "ask": 0.76}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan02wasjac"}, "date": "2027-01-03", "datePrev": "2027-01-02", "polymarket": null}, {"event": "KXNFLGAME-27JAN02KCLAC", "kickoff": "2027-01-03T04:00:00Z", "away": "KC", "home": "LAC", "awayName": "Kansas City Chiefs", "homeName": "Los Angeles Chargers", "kalshi": {"away": {"bid": 0.79, "ask": 0.8}, "home": {"bid": 0.2, "ask": 0.21}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan02kclac"}, "date": "2027-01-03", "datePrev": "2027-01-02", "polymarket": {"slug": "nfl-kc-lac-2027-01-03", "away": 0.795, "home": 0.205, "url": "https://polymarket.com/event/nfl-kc-lac-2027-01-03", "volume": 4560.49315, "spread": {"label": "Chiefs (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "874926893976781328418621836212100159610858555965720377965817520417780269056"}}, {"event": "KXNFLGAME-27JAN03LARTB", "kickoff": "2027-01-03T21:00:00Z", "away": "LAR", "home": "TB", "awayName": "Los Angeles Rams", "homeName": "Tampa Bay Buccaneers", "kalshi": {"away": {"bid": 0.62, "ask": 0.66}, "home": {"bid": 0.34, "ask": 0.37}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03lartb"}, "date": "2027-01-03", "datePrev": "2027-01-02", "polymarket": null}, {"event": "KXNFLGAME-27JAN03MINNYJ", "kickoff": "2027-01-03T21:00:00Z", "away": "MIN", "home": "NYJ", "awayName": "Minnesota Vikings", "homeName": "New York Jets", "kalshi": {"away": {"bid": 0.6, "ask": 0.61}, "home": {"bid": 0.39, "ask": 0.42}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03minnyj"}, "date": "2027-01-03", "datePrev": "2027-01-02", "polymarket": {"slug": "nfl-min-nyj-2027-01-03", "away": 0.605, "home": 0.395, "url": "https://polymarket.com/event/nfl-min-nyj-2027-01-03", "volume": 4188, "spread": {"label": "Vikings (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "609427270965138231071767722656763443817036043873940541115406811147240734720"}}, {"event": "KXNFLGAME-27JAN03BUFMIA", "kickoff": "2027-01-03T21:00:00Z", "away": "BUF", "home": "MIA", "awayName": "Buffalo Bills", "homeName": "Miami Dolphins", "kalshi": {"away": {"bid": 0.89, "ask": 0.91}, "home": {"bid": 0.09, "ask": 0.1}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03bufmia"}, "date": "2027-01-03", "datePrev": "2027-01-02", "polymarket": {"slug": "nfl-buf-mia-2027-01-03", "away": 0.9, "home": 0.1, "url": "https://polymarket.com/event/nfl-buf-mia-2027-01-03", "volume": 5791.891549, "spread": {"label": "Bills (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "560817155265048455259214852516742791745102529340423245155079863268412489728"}}, {"event": "KXNFLGAME-27JAN03INDCLE", "kickoff": "2027-01-03T21:00:00Z", "away": "IND", "home": "CLE", "awayName": "Indianapolis Colts", "homeName": "Cleveland Browns", "kalshi": {"away": {"bid": 0.27, "ask": 0.28}, "home": {"bid": 0.72, "ask": 0.75}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03indcle"}, "date": "2027-01-03", "datePrev": "2027-01-02", "polymarket": {"slug": "nfl-ind-cle-2027-01-03", "away": 0.275, "home": 0.725, "url": "https://polymarket.com/event/nfl-ind-cle-2027-01-03", "volume": 1808, "spread": {"label": "Colts (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "747800236398636242348228472714038374784089359265450026428018589239592615936"}}, {"event": "KXNFLGAME-27JAN03SEACAR", "kickoff": "2027-01-03T21:00:00Z", "away": "SEA", "home": "CAR", "awayName": "Seattle Seahawks", "homeName": "Carolina Panthers", "kalshi": {"away": {"bid": 0.67, "ask": 0.69}, "home": {"bid": 0.33, "ask": 0.34}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03seacar"}, "date": "2027-01-03", "datePrev": "2027-01-02", "polymarket": {"slug": "nfl-sea-car-2027-01-03", "away": 0.675, "home": 0.325, "url": "https://polymarket.com/event/nfl-sea-car-2027-01-03", "volume": 3817.289002, "spread": null, "total": null, "awayToken": "560561772778616189293639689428577519929400261080400434023010111182929395712"}}, {"event": "KXNFLGAME-27JAN03NOATL", "kickoff": "2027-01-03T21:00:00Z", "away": "NO", "home": "ATL", "awayName": "New Orleans Saints", "homeName": "Atlanta Falcons", "kalshi": {"away": {"bid": 0.45, "ask": 0.49}, "home": {"bid": 0.51, "ask": 0.54}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03noatl"}, "date": "2027-01-03", "datePrev": "2027-01-02", "polymarket": {"slug": "nfl-no-atl-2027-01-03", "away": 0.465, "home": 0.535, "url": "https://polymarket.com/event/nfl-no-atl-2027-01-03", "volume": 4938.739611, "spread": null, "total": null, "awayToken": "513614200797490221793308633683922485565831522618889805078841629856841596928"}}, {"event": "KXNFLGAME-27JAN03PITTEN", "kickoff": "2027-01-03T21:00:00Z", "away": "PIT", "home": "TEN", "awayName": "Pittsburgh Steelers", "homeName": "Tennessee Titans", "kalshi": {"away": {"bid": 0.53, "ask": 0.56}, "home": {"bid": 0.45, "ask": 0.47}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03pitten"}, "date": "2027-01-03", "datePrev": "2027-01-02", "polymarket": {"slug": "nfl-pit-ten-2027-01-03", "away": 0.545, "home": 0.455, "url": "https://polymarket.com/event/nfl-pit-ten-2027-01-03", "volume": 5109.8256, "spread": {"label": "Steelers (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "840294445751807646821559718057758767122375329528421887724316349396978499584"}}, {"event": "KXNFLGAME-27JAN03NYGDAL", "kickoff": "2027-01-03T21:00:00Z", "away": "NYG", "home": "DAL", "awayName": "New York Giants", "homeName": "Dallas Cowboys", "kalshi": {"away": {"bid": 0.45, "ask": 0.47}, "home": {"bid": 0.52, "ask": 0.54}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03nygdal"}, "date": "2027-01-03", "datePrev": "2027-01-02", "polymarket": {"slug": "nfl-nyg-dal-2027-01-03", "away": 0.465, "home": 0.535, "url": "https://polymarket.com/event/nfl-nyg-dal-2027-01-03", "volume": 4468.225, "spread": {"label": "Giants (-1.5)", "line": "-1.5"}, "total": {"line": "64.5"}, "awayToken": "466345733291184426370984771259376375021920331012387740527306660926384504832"}}, {"event": "KXNFLGAME-27JAN03LVARI", "kickoff": "2027-01-04T00:05:00Z", "away": "LV", "home": "ARI", "awayName": "Las Vegas Raiders", "homeName": "Arizona Cardinals", "kalshi": {"away": {"bid": 0.62, "ask": 0.64}, "home": {"bid": 0.36, "ask": 0.39}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03lvari"}, "date": "2027-01-04", "datePrev": "2027-01-03", "polymarket": {"slug": "nfl-lv-ari-2027-01-03", "away": 0.63, "home": 0.37, "url": "https://polymarket.com/event/nfl-lv-ari-2027-01-03", "volume": 3750, "spread": null, "total": null, "awayToken": "879080809813956830077814675181586546995667853817915423672238090419590660096"}}, {"event": "KXNFLGAME-27JAN03DETCHI", "kickoff": "2027-01-04T00:25:00Z", "away": "DET", "home": "CHI", "awayName": "Detroit Lions", "homeName": "Chicago Bears", "kalshi": {"away": {"bid": 0.37, "ask": 0.39}, "home": {"bid": 0.6, "ask": 0.63}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03detchi"}, "date": "2027-01-04", "datePrev": "2027-01-03", "polymarket": {"slug": "nfl-det-chi-2027-01-03", "away": 0.38, "home": 0.62, "url": "https://polymarket.com/event/nfl-det-chi-2027-01-03", "volume": 528.564103, "spread": null, "total": null, "awayToken": "598631864549136069125675158924948741769400332416049221372056039563999576064"}}, {"event": "KXNFLGAME-27JAN03DENNE", "kickoff": "2027-01-04T04:20:00Z", "away": "DEN", "home": "NE", "awayName": "Denver Broncos", "homeName": "New England Patriots", "kalshi": {"away": {"bid": 0.6, "ask": 0.62}, "home": {"bid": 0.38, "ask": 0.4}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03denne"}, "date": "2027-01-04", "datePrev": "2027-01-03", "polymarket": {"slug": "nfl-den-ne-2027-01-03", "away": 0.595, "home": 0.405, "url": "https://polymarket.com/event/nfl-den-ne-2027-01-03", "volume": 896, "spread": null, "total": null, "awayToken": "503067937993290113115518447343993147256332457641877985685694988920995971072"}}, {"event": "KXNFLGAME-27JAN03PHISF", "kickoff": "2027-01-04T04:20:00Z", "away": "PHI", "home": "SF", "awayName": "Philadelphia Eagles", "homeName": "San Francisco 49ers", "kalshi": {"away": {"bid": 0.09, "ask": 0.11}, "home": {"bid": 0.89, "ask": 0.91}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan03phisf"}, "date": "2027-01-04", "datePrev": "2027-01-03", "polymarket": {"slug": "nfl-phi-sf-2027-01-04", "away": 0.095, "home": 0.905, "url": "https://polymarket.com/event/nfl-phi-sf-2027-01-04", "volume": 1119.99091, "spread": null, "total": null, "awayToken": "509328096594952907870862037251886180645270965977708197233720696570590003200"}}, {"event": "KXNFLGAME-27JAN04HOUGB", "kickoff": "2027-01-05T04:15:00Z", "away": "HOU", "home": "GB", "awayName": "Houston Texans", "homeName": "Green Bay Packers", "kalshi": {"away": {"bid": 0.34, "ask": 0.36}, "home": {"bid": 0.64, "ask": 0.67}, "url": "https://kalshi.com/markets/kxnflgame/pro-football-game/kxnflgame-27jan04hougb"}, "date": "2027-01-05", "datePrev": "2027-01-04", "polymarket": {"slug": "nfl-hou-gb-2027-01-05", "away": 0.34, "home": 0.66, "url": "https://polymarket.com/event/nfl-hou-gb-2027-01-05", "volume": null, "spread": null, "total": null, "awayToken": "687900191173359984154228042005976700392581117518181408925950178156838125568"}}], "records": {"BUF": "13-2", "JAX": "10-4", "HOU": "6-9", "LV": "5-9", "NYJ": "5-9", "BAL": "4-9-1", "IND": "4-11", "TEN": "3-11", "LAC": "2-12", "MIA": "1-13", "DEN": "11-4", "CIN": "10-5", "KC": "9-5", "PIT": "8-5-1", "NE": "8-6", "CLE": "8-6", "SF": "13-1", "CAR": "8-6", "CHI": "12-3", "DET": "11-3", "TB": "5-9", "DAL": "5-9", "ATL": "4-10", "ARI": "4-10", "NO": "4-10", "PHI": "4-11", "MIN": "10-5", "SEA": "10-5", "NYG": "8-5-1", "LAR": "8-7", "GB": "8-7", "WSH": "7-7-1"}};
 var games = SNAPSHOT.games;
 var COLORS = {ARI:"#97233F",ATL:"#A71930",BAL:"#5b4bc4",BUF:"#2f6fd6",CAR:"#0085CA",CHI:"#C83803",CIN:"#FB4F14",CLE:"#FF3C00",DAL:"#4a7fd6",DEN:"#FB4F14",DET:"#0076B6",GB:"#FFB612",HOU:"#d63a4e",IND:"#3a6fd8",JAC:"#00a3b8",KC:"#E31837",LAC:"#0080C6",LAR:"#c9a227",LV:"#A5ACAF",MIA:"#00b8a9",MIN:"#7b4fd6",NE:"#4a7fd6",NO:"#D3BC8D",NYG:"#3a6fd8",NYJ:"#1fa36b",PHI:"#00a58a",PIT:"#FFB612",SEA:"#69BE28",SF:"#d63a3a",TB:"#D50A0A",TEN:"#4B92DB",WAS:"#a83232"};
 
@@ -1041,6 +305,45 @@ function heroGame(){
   var bears = games.filter(function(g){ return g.away==="DET" && g.home==="CHI"; })[0];
   return bears || games.slice().sort(function(a,b){ return gapOf(b)-gapOf(a); })[0] || games[0];
 }
+
+function recOf(abbr){
+  var map = {JAC:"JAX", WAS:"WSH"};
+  var r = (SNAPSHOT.records||{})[map[abbr]||abbr];
+  return r ? r + " · NFL" : "";
+}
+function furniture(g){
+  var p = g.polymarket || {};
+  var vol = p.volume ? "$" + (p.volume>=1e6 ? (p.volume/1e6).toFixed(1)+"M" : Math.round(p.volume/1e3)+"K") : "—";
+  var spread = (p.spread && p.spread.label) ? p.spread.label.toUpperCase() : "—";
+  var total = (p.total && p.total.line) ? "O/U " + p.total.line : "—";
+  var best = Math.min(g.kalshi.away.ask, g.kalshi.home.ask, p.away||1, p.home||1);
+  return '<div class="furniture">' +
+    '<div class="furn"><div class="fl">MARKET VOLUME</div><div class="fv">' + vol + '</div></div>' +
+    '<div class="furn"><div class="fl">SPREAD</div><div class="fv">' + spread + '</div></div>' +
+    '<div class="furn"><div class="fl">TOTAL</div><div class="fv">' + total + '</div></div>' +
+    '<div class="furn"><div class="fl">BEST PRICE ON BOARD</div><div class="fv gold">' + cents(best) + '</div></div>' +
+  '</div>';
+}
+function drawSpark(g){
+  var cv = document.getElementById("spark");
+  if(!cv || !g.polymarket || !g.polymarket.awayToken) return;
+  var url = "https://clob.polymarket.com/prices-history?market=" + g.polymarket.awayToken + "&interval=1d&fidelity=30";
+  fetch(url).then(function(r){ return r.json(); }).then(function(d){
+    var pts = (d.history||[]).map(function(x){ return x.p; });
+    if(pts.length < 2) return;
+    var ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+    var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), rg = (mx-mn) || 0.01;
+    ctx.clearRect(0,0,W,H);
+    ctx.beginPath();
+    pts.forEach(function(v,i){
+      var x = i/(pts.length-1)*W, y = H-6-((v-mn)/rg)*(H-14);
+      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    });
+    ctx.strokeStyle = "#00f068"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.closePath();
+    ctx.fillStyle = "rgba(0,240,104,.14)"; ctx.fill();
+  }).catch(function(){});
+}
 function renderHero(){
   var g = heroGame(); if(!g) return;
   var awayCity = g.awayName.split(" ").slice(0,-1).join(" "), awayName = g.awayName.split(" ").pop();
@@ -1056,9 +359,9 @@ function renderHero(){
     '<div class="hg-meta"><span class="hg-tag">★ GAME OF THE BOARD · ' + ctTime(g.kickoff).toUpperCase() + '</span>' +
     '<span class="countdown"><span id="cd">—</span><small>KICKOFF COUNTDOWN</small></span></div>' +
     '<div class="hg-teams">' +
-      '<div class="hg-team"><div class="city">' + awayCity.toUpperCase() + '</div><div class="name">' + awayName.toUpperCase() + "</div></div>" +
+      '<div class="hg-team"><div class="city">' + awayCity.toUpperCase() + '</div><div class="name">' + awayName.toUpperCase() + '</div><div class="hg-rec">' + recOf(g.away) + "</div></div>" +
       '<div class="hg-vs">VS</div>' +
-      '<div class="hg-team right"><div class="city">' + homeCity.toUpperCase() + '</div><div class="name">' + homeName.toUpperCase() + "</div></div>" +
+      '<div class="hg-team right"><div class="city">' + homeCity.toUpperCase() + '</div><div class="name">' + homeName.toUpperCase() + '</div><div class="hg-rec">' + recOf(g.home) + "</div></div>" +
     "</div>" +
     '<div class="tug"><div class="side" style="width:' + (cons*100) + "%;background:" + COLORS[g.away] + '">' + g.away + " " + pct(cons) + "</div>" +
     '<div class="side r" style="width:' + ((1-cons)*100) + "%;background:" + COLORS[g.home] + '">' + pct(1-cons) + " " + g.home + "</div></div>" +
@@ -1066,11 +369,13 @@ function renderHero(){
       '<div class="hg-panel"><div class="plat">KALSHI</div><div class="big">' + cents(kalshiBest) + '</div><div class="who">' + favName + ' to win</div>' +
       '<a href="' + g.kalshi.url + '" target="_blank" rel="noopener">Trade on Kalshi ↗</a></div>' +
       '<div class="gapmedal"><div class="n">' + Math.round(gap*100) + '¢</div><div class="l">GAP</div></div>' +
-      '<div class="hg-panel"><div class="plat">POLYMARKET</div><div class="big">' + (polyBest!==null ? cents(polyBest) : "—") + '</div><div class="who">' + favName + ' to win</div>' +
+      '<div class="hg-panel"><div class="plat">POLYMARKET · LIVE</div><div class="big" id="heroPolyBig">' + (polyBest!==null ? cents(polyBest) : "—") + '</div><div class="who">' + favName + ' to win</div><canvas class="spark" id="spark" width="420" height="88"></canvas>' +
       (g.polymarket ? '<a href="' + g.polymarket.url + '" target="_blank" rel="noopener">Trade on Polymarket ↗</a>' : "") + "</div>" +
     "</div>" +
+    furniture(g) +
   "</div></div>";
   tickCountdown(g.kickoff);
+  drawSpark(g);
 }
 var cdTimer = null;
 function tickCountdown(iso){
