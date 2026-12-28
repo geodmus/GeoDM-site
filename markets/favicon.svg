@@ -1,25 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#00f068">
-        <animate attributeName="stop-color" values="#00f068;#f5c842;#e23aa8;#00f068" dur="4s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset=".55" stop-color="#f5c842">
-        <animate attributeName="stop-color" values="#f5c842;#e23aa8;#00f068;#f5c842" dur="4s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="1" stop-color="#e23aa8">
-        <animate attributeName="stop-color" values="#e23aa8;#00f068;#f5c842;#e23aa8" dur="4s" repeatCount="indefinite"/>
-      </stop>
+      <stop offset="0" stop-color="#00f068"><animate attributeName="stop-color" values="#00f068;#f5c842;#e23aa8;#00f068" dur="3s" repeatCount="indefinite"/></stop>
+      <stop offset=".5" stop-color="#f5c842"><animate attributeName="stop-color" values="#f5c842;#e23aa8;#00c8d4;#f5c842" dur="3s" repeatCount="indefinite"/></stop>
+      <stop offset="1" stop-color="#e23aa8"><animate attributeName="stop-color" values="#e23aa8;#00f068;#f5c842;#e23aa8" dur="3s" repeatCount="indefinite"/></stop>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#070807"/>
-  <rect x="2.5" y="2.5" width="59" height="59" rx="12" fill="none" stroke="url(#g)" stroke-width="3"/>
-  <text x="32" y="42" font-family="Arial Black,Arial,sans-serif" font-size="34" font-weight="900" text-anchor="middle" fill="url(#g)">G</text>
-  <circle cx="50" cy="14" r="4" fill="#f5c842">
-    <animate attributeName="r" values="3;5;3" dur="1.6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;.45;1" dur="1.6s" repeatCount="indefinite"/>
-  </circle>
-  <rect x="12" y="50" width="40" height="4" rx="2" fill="url(#g)">
-    <animate attributeName="opacity" values="1;.55;1" dur="2s" repeatCount="indefinite"/>
+  <rect width="64" height="64" rx="10" fill="url(#g)"/>
+  <rect width="64" height="30" rx="10" fill="#ffffff" opacity=".28"/>
+  <text x="32" y="47" font-family="Arial Black,Arial,sans-serif" font-size="46" font-weight="900" text-anchor="middle" fill="#04140a" stroke="#ffffff" stroke-width="1.6">G</text>
+  <rect x="6" y="53" width="52" height="6" rx="3" fill="#04140a">
+    <animate attributeName="opacity" values="1;.35;1" dur="1.4s" repeatCount="indefinite"/>
   </rect>
 </svg>
