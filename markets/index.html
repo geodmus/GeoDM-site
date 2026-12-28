@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- geodmus-markets-v8-graphics-fill -->
+<!-- geodmus-markets-v9-kickoffs-cheapest -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -373,6 +373,23 @@
   .agree-bars .ab{border:1px solid var(--line);border-radius:16px;padding:14px 8px;background:rgba(0,0,0,.3)}
   .agree-bars .av{font-family:"Bebas Neue";font-size:40px;color:var(--em2)}
   .agree-bars .al{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--mut)}
+
+  /* v9: fill last black spot under verdict */
+  .kick-panel{grid-column:1;min-width:0}
+  @media(min-width:1025px){.rail{grid-column:2;grid-row:1/span 2}}
+  @media(max-width:1024px){.kick-panel{order:2}.rail{order:3}}
+  .kick-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+  .kick-col .sub{color:var(--mut);font-size:11px;font-weight:900;letter-spacing:.16em;margin-bottom:9px}
+  .kick-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:11px 13px;color:var(--ink);font:inherit;min-height:54px;margin-bottom:8px}
+  .kick-row:active{transform:scale(.985);border-color:var(--gold)}
+  .kick-row .km{font-weight:900;font-size:15px}
+  .kick-row .kw{color:var(--mut);font-size:11px;font-weight:700}
+  .kick-row .kc{margin-left:auto;text-align:right;font-family:"Bebas Neue";font-size:24px;color:var(--em2);white-space:nowrap}
+  .kick-row .kc small{display:block;font-family:Inter;font-size:9px;font-weight:900;letter-spacing:.12em;color:var(--mut)}
+  .kick-row .kbar{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+  .kick-row .kbar i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--gold))}
+  .seat{color:var(--gold2,#ffd34d)!important}
+  @media(max-width:640px){.kick-grid{grid-template-columns:1fr;gap:6px}.kick-row .kc{font-size:21px}}
   @media(max-width:640px){.pulse{padding:14px 12px}.pulse-top{grid-template-columns:104px 1fr}.donut{width:104px;height:104px}.heat{grid-template-columns:repeat(4,1fr)}.volrow{grid-template-columns:64px 1fr 56px}}
   @media (max-width:1024px){
     .cards{grid-template-columns:repeat(2,1fr)}
@@ -465,7 +482,7 @@
       </div>
 
       <div class="tug" aria-label="Win probability tug of war">
-        <div class="tug-labels"><span class="l">DET <span data-count="36">36</span>%</span><span class="r">CHI <span data-count="64">64</span>%</span></div>
+        <div class="tug-labels"><span class="l">DET <span data-count="36">0</span>%</span><span class="r">CHI <span data-count="64">0</span>%</span></div>
         <div class="tug-bar"><div class="tug-det" id="tugDet"></div><div class="tug-chi"></div></div>
         <div class="tug-cap"><span>LIONS WIN CHANCE — MARKET</span><span>BEARS WIN CHANCE — MARKET</span></div>
       </div>
@@ -572,6 +589,11 @@
         <p class="price-note">Agreement = 100 minus gap scaled to a 5¢ ceiling, averaged over games priced on both markets. Volume bars are Polymarket volume, log scale. Model 🔒 locked.</p>
       </section>
     </div>
+    <section class="panel kick-panel" aria-label="Next kickoffs and cheapest seats">
+      <div class="panel-h"><div><h2>NEXT KICKOFFS + CHEAPEST SEATS</h2><div class="sub">COUNTDOWN + BEST PRICE ON THE BOARD · LIVE DEC 28 · 1:06 PM CT · TAP A GAME</div></div></div>
+      <div class="kick-grid"><div class="kick-col"><div class="sub">⏱ NEXT KICKOFFS</div><button type="button" class="kick-row" data-select="nyg-det" data-scroll="#room"><span style="flex:1;min-width:0"><span class="km">NYG @ DET</span><br><span class="kw">MON DEC 28 · 10:15 PM CT · K 26.5¢ · P 26.5¢</span><span class="kbar"><i style="width:100%"></i></span></span><span class="kc"><span data-kickoff="2026-12-29T04:15:00+00:00">—</span><small>TO KICKOFF</small></span></button><button type="button" class="kick-row" data-select="bal-cin" data-scroll="#room"><span style="flex:1;min-width:0"><span class="km">BAL @ CIN</span><br><span class="kw">THU DEC 31 · 10:15 PM CT · K 21.5¢ · P 21.5¢</span><span class="kbar"><i style="width:57%"></i></span></span><span class="kc"><span data-kickoff="2027-01-01T04:15:00+00:00">—</span><small>TO KICKOFF</small></span></button><button type="button" class="kick-row" data-select="was-jac" data-scroll="#room"><span style="flex:1;min-width:0"><span class="km">WAS @ JAC</span><br><span class="kw">SAT JAN 2 · 6:30 PM CT · K 24.5¢ · P —</span><span class="kbar"><i style="width:31%"></i></span></span><span class="kc"><span data-kickoff="2027-01-03T00:30:00+00:00">—</span><small>TO KICKOFF</small></span></button><button type="button" class="kick-row" data-select="kc-lac" data-scroll="#room"><span style="flex:1;min-width:0"><span class="km">KC @ LAC</span><br><span class="kw">SAT JAN 2 · 10:00 PM CT · K 76.5¢ · P 75.5¢</span><span class="kbar"><i style="width:29%"></i></span></span><span class="kc"><span data-kickoff="2027-01-03T04:00:00+00:00">—</span><small>TO KICKOFF</small></span></button><button type="button" class="kick-row" data-select="lar-tb" data-scroll="#room"><span style="flex:1;min-width:0"><span class="km">LAR @ TB</span><br><span class="kw">SUN JAN 3 · 3:00 PM CT · K 65.5¢ · P —</span><span class="kbar"><i style="width:19%"></i></span></span><span class="kc"><span data-kickoff="2027-01-03T21:00:00+00:00">—</span><small>TO KICKOFF</small></span></button><button type="button" class="kick-row" data-select="min-nyj" data-scroll="#room"><span style="flex:1;min-width:0"><span class="km">MIN @ NYJ</span><br><span class="kw">SUN JAN 3 · 3:00 PM CT · K 65.5¢ · P 65.5¢</span><span class="kbar"><i style="width:19%"></i></span></span><span class="kc"><span data-kickoff="2027-01-03T21:00:00+00:00">—</span><small>TO KICKOFF</small></span></button></div><div class="kick-col"><div class="sub">💺 CHEAPEST SEATS · AWAY TEAM</div><button type="button" class="kick-row" data-select="phi-sf" data-scroll="#room"><span style="flex:1;min-width:0"><span class="km">PHI to win @ SF</span><br><span class="kw">Cheapest seat: Kalshi · gap 0¢ · SUN JAN 3 · 10:20 PM CT</span><span class="kbar"><i style="width:8.5%"></i></span></span><span class="kc seat">8.5¢<small>BEST PRICE</small></span></button><button type="button" class="kick-row" data-select="bal-cin" data-scroll="#room"><span style="flex:1;min-width:0"><span class="km">BAL to win @ CIN</span><br><span class="kw">Cheapest seat: Kalshi · gap 0¢ · THU DEC 31 · 10:15 PM CT</span><span class="kbar"><i style="width:21.5%"></i></span></span><span class="kc seat">21.5¢<small>BEST PRICE</small></span></button><button type="button" class="kick-row" data-select="was-jac" data-scroll="#room"><span style="flex:1;min-width:0"><span class="km">WAS to win @ JAC</span><br><span class="kw">Cheapest seat: Kalshi · gap — · SAT JAN 2 · 6:30 PM CT</span><span class="kbar"><i style="width:24.5%"></i></span></span><span class="kc seat">24.5¢<small>BEST PRICE</small></span></button><button type="button" class="kick-row" data-select="nyg-det" data-scroll="#room"><span style="flex:1;min-width:0"><span class="km">NYG to win @ DET</span><br><span class="kw">Cheapest seat: Kalshi · gap 0¢ · MON DEC 28 · 10:15 PM CT</span><span class="kbar"><i style="width:26.5%"></i></span></span><span class="kc seat">26.5¢<small>BEST PRICE</small></span></button><button type="button" class="kick-row" data-select="ind-cle" data-scroll="#room"><span style="flex:1;min-width:0"><span class="km">IND to win @ CLE</span><br><span class="kw">Cheapest seat: Kalshi · gap 0.5¢ · SUN JAN 3 · 3:00 PM CT</span><span class="kbar"><i style="width:31.0%"></i></span></span><span class="kc seat">31¢<small>BEST PRICE</small></span></button><button type="button" class="kick-row" data-select="det-chi" data-scroll="#room"><span style="flex:1;min-width:0"><span class="km">DET to win @ CHI</span><br><span class="kw">Cheapest seat: Polymarket · gap 1¢ · SUN JAN 3 · 6:25 PM CT</span><span class="kbar"><i style="width:35.5%"></i></span></span><span class="kc seat">35.5¢<small>BEST PRICE</small></span></button></div></div>
+      <p class="price-note">Countdowns tick live from each kickoff. Cheapest seat = lower of Kalshi mid vs Polymarket for the away (first-listed) team in the live snapshot — a cheap seat is a long shot, not a tip. Model 🔒 locked.</p>
+    </section>
   </div>
 
   <!-- ===== MORE MARKETS ===== -->
@@ -900,6 +922,17 @@
   });
   requestAnimationFrame(function(){ $("#tugDet").style.width="36%"; });
 
+
+  function tickKick(){
+    var now=Date.now();
+    [].forEach.call(document.querySelectorAll("[data-kickoff]"),function(el){
+      var ms=new Date(el.getAttribute("data-kickoff")).getTime()-now;
+      if(ms<=0){el.textContent="LIVE / KICKED";return;}
+      var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+      el.textContent=d>0?d+"D "+h+"H":h>0?h+"H "+m+"M":m+"M";
+    });
+  }
+  tickKick();setInterval(tickKick,60000);
   select(selected,false);
   var rzT=null;
   window.addEventListener("resize",function(){
