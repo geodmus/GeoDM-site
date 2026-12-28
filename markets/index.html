@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- geodmus-markets-v7-line-sticky-phone -->
+<!-- geodmus-markets-v8-graphics-fill -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -348,6 +348,32 @@
   .leader .lm{font-weight:900;font-size:15px}
   .leader .lw{color:var(--mut);font-size:11px;font-weight:700}
   .leader .lg{margin-left:auto;font-family:"Bebas Neue";font-size:28px;color:var(--gold2,#ffd34d)}
+
+  /* v8 graphics fill: no dead black */
+  .room-head{align-items:stretch}
+  .pulse{border:1px solid var(--line);border-radius:22px;padding:18px;background:radial-gradient(420px 220px at 85% 0%,rgba(245,200,66,.16),transparent 65%),radial-gradient(420px 260px at 0% 100%,rgba(0,240,104,.14),transparent 65%),linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));display:flex;flex-direction:column;gap:14px;min-width:0}
+  .pulse h2{font-family:"Bebas Neue";font-size:34px;letter-spacing:.04em;line-height:1}
+  .pulse .sub{color:var(--mut);font-size:11px;font-weight:900;letter-spacing:.16em}
+  .pulse-top{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center}
+  .donut{position:relative;width:118px;height:118px}
+  .donut svg{transform:rotate(-90deg)}
+  .donut b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Bebas Neue";font-size:34px;line-height:.9}
+  .donut span{font-size:9px;letter-spacing:.14em;color:var(--mut);font-family:Inter;font-weight:900}
+  .pulse .stat-strip{border:0}
+  .heat{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+  .heat button{border:1px solid var(--line);border-radius:12px;padding:9px 4px;color:var(--ink);font:inherit;cursor:pointer;min-height:58px}
+  .heat button:active{transform:scale(.96)}
+  .heat b{display:block;font-size:12px}.heat span{font-family:"Bebas Neue";font-size:22px;color:var(--gold2,#ffd34d)}
+  .volbars{display:flex;flex-direction:column;gap:9px}
+  .volrow{display:grid;grid-template-columns:76px 1fr 64px;gap:10px;align-items:center;font-size:12px;font-weight:800}
+  .volrow .track{height:14px;border-radius:999px;background:rgba(0,0,0,.4);overflow:hidden;border:1px solid var(--line)}
+  .volrow .track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--em),#2e9bff)}
+  .volrow .vv{text-align:right;color:var(--mut)}
+  .agree-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+  .agree-bars .ab{border:1px solid var(--line);border-radius:16px;padding:14px 8px;background:rgba(0,0,0,.3)}
+  .agree-bars .av{font-family:"Bebas Neue";font-size:40px;color:var(--em2)}
+  .agree-bars .al{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--mut)}
+  @media(max-width:640px){.pulse{padding:14px 12px}.pulse-top{grid-template-columns:104px 1fr}.donut{width:104px;height:104px}.heat{grid-template-columns:repeat(4,1fr)}.volrow{grid-template-columns:64px 1fr 56px}}
   @media (max-width:1024px){
     .cards{grid-template-columns:repeat(2,1fr)}
     .plain{grid-template-columns:repeat(2,1fr)}
@@ -439,7 +465,7 @@
       </div>
 
       <div class="tug" aria-label="Win probability tug of war">
-        <div class="tug-labels"><span class="l">DET <span data-count="36">36</span>%</span><span class="r">CHI <span data-count="64">64</span>%</span></div>
+        <div class="tug-labels"><span class="l">DET <span data-count="36">0</span>%</span><span class="r">CHI <span data-count="64">0</span>%</span></div>
         <div class="tug-bar"><div class="tug-det" id="tugDet"></div><div class="tug-chi"></div></div>
         <div class="tug-cap"><span>LIONS WIN CHANCE — MARKET</span><span>BEARS WIN CHANCE — MARKET</span></div>
       </div>
@@ -474,11 +500,17 @@
       <div class="eyebrow">NFL · PREDICTION MARKETS · <b>KALSHI VS POLYMARKET · MODEL 🔒</b></div>
       <h1 class="room-title">THE ROOM<span class="vs2">vs the</span><span class="mkt">MARKET</span></h1>
       <p class="room-sub">Same game, two prices — <b>quantified, visualized, plain words.</b> Prices are for the <b>first team listed</b>, in cents per $1 contract, so 36.5¢ means about a 36.5% chance. The Data Room model is <b>🔒 locked</b> until its fair values are ready — until then this board shows the two live markets and the gap between them. Tap any game: the fingerprint, the price check, and the verdict answer for that game.</p>
+<div class="pulse" style="margin-top:18px"><div class="sub">BIGGEST FIGHTS · TAP ONE</div><button type="button" class="leader" data-select="kc-lac" data-scroll="#room"><span><span class="lm">KC @ LAC</span><br><span class="lw">SAT JAN 2 · 10:00 PM CT · K 76.5¢ · P 75.5¢</span></span><span class="lg">1¢</span></button><button type="button" class="leader" data-select="lv-ari" data-scroll="#room"><span><span class="lm">LV @ ARI</span><br><span class="lw">SUN JAN 3 · 6:05 PM CT · K 69.5¢ · P 70.5¢</span></span><span class="lg">1¢</span></button><button type="button" class="leader" data-select="det-chi" data-scroll="#room"><span><span class="lm">DET @ CHI</span><br><span class="lw">SUN JAN 3 · 6:25 PM CT · K 36.5¢ · P 35.5¢</span></span><span class="lg">1¢</span></button><button type="button" class="leader" data-select="den-ne" data-scroll="#room"><span><span class="lm">DEN @ NE</span><br><span class="lw">SUN JAN 3 · 10:20 PM CT · K 61.5¢ · P 60.5¢</span></span><span class="lg">1¢</span></button><div class="sub">KICKOFF WAVE · NEXT GAMES</div><div class="volbars"><div class="volrow"><span>NYG @ DET</span><span class="track"><i style="width:100%"></i></span><span class="vv">MON DEC 28 </span></div><div class="volrow"><span>BAL @ CIN</span><span class="track"><i style="width:57%"></i></span><span class="vv">THU DEC 31 </span></div><div class="volrow"><span>WAS @ JAC</span><span class="track"><i style="width:31%"></i></span><span class="vv">SAT JAN 2 </span></div><div class="volrow"><span>KC @ LAC</span><span class="track"><i style="width:29%"></i></span><span class="vv">SAT JAN 2 </span></div><div class="volrow"><span>LAR @ TB</span><span class="track"><i style="width:19%"></i></span><span class="vv">SUN JAN 3 </span></div></div></div>
     </div>
-    <div class="stat-strip" aria-label="Board summary, live snapshot">
-      <div class="stat"><div class="sv gold"><span data-count="1" data-dec="1">1</span>¢</div><div class="sl">BIGGEST GAP · 4 GAMES TIED</div></div>
-      <div class="stat"><div class="sv"><span data-count="17">17</span></div><div class="sl">GAMES ON THE BOARD</div></div>
-      <div class="stat"><div class="sv white"><span data-count="15">15</span></div><div class="sl">PRICED ON BOTH MARKETS</div></div>
+    <div class="pulse" aria-label="Board pulse, live snapshot">
+      <div><div class="sub">BOARD PULSE · LIVE DEC 28 · 1:06 PM CT</div><h2>THE GAP, AT A GLANCE</h2></div>
+      <div class="pulse-top">
+        <div class="donut"><svg viewBox="0 0 118 118" width="118" height="118"><circle cx="59" cy="59" r="48" fill="none" stroke="#22301f" stroke-width="13"/><circle cx="59" cy="59" r="48" fill="none" stroke="#00f068" stroke-width="13" stroke-linecap="round" stroke-dasharray="277.5 301.6"/></svg><b>92%<span>AGREEMENT</span></b></div>
+        <div><p class="price-note" style="margin:0">Kalshi and Polymarket mostly agree. Gold tiles are where they fight — tap any tile and the board answers.</p>
+        <div class="stat-strip" style="margin-top:12px"><div class="stat"><div class="sv gold">1¢</div><div class="sl">BIGGEST GAP</div></div><div class="stat"><div class="sv">17</div><div class="sl">GAMES</div></div><div class="stat"><div class="sv white">15</div><div class="sl">BOTH PRICED</div></div></div></div>
+      </div>
+      <div><div class="sub">GAP HEATMAP · EVERY GAME · TAP ONE</div><div class="heat" style="margin-top:9px"><button type="button" data-select="nyg-det" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.06),rgba(0,240,104,.05))"><b>NYG@DET</b><span>0¢</span></button><button type="button" data-select="bal-cin" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.06),rgba(0,240,104,.05))"><b>BAL@CIN</b><span>0¢</span></button><button type="button" data-select="was-jac" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.06),rgba(0,240,104,.05))"><b>WAS@JAC</b><span>—</span></button><button type="button" data-select="kc-lac" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.40),rgba(0,240,104,.05))"><b>KC@LAC</b><span>1¢</span></button><button type="button" data-select="lar-tb" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.06),rgba(0,240,104,.05))"><b>LAR@TB</b><span>—</span></button><button type="button" data-select="min-nyj" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.06),rgba(0,240,104,.05))"><b>MIN@NYJ</b><span>0¢</span></button><button type="button" data-select="buf-mia" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.06),rgba(0,240,104,.05))"><b>BUF@MIA</b><span>0¢</span></button><button type="button" data-select="ind-cle" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.23),rgba(0,240,104,.05))"><b>IND@CLE</b><span>0.5¢</span></button><button type="button" data-select="sea-car" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.23),rgba(0,240,104,.05))"><b>SEA@CAR</b><span>0.5¢</span></button><button type="button" data-select="no-atl" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.23),rgba(0,240,104,.05))"><b>NO@ATL</b><span>0.5¢</span></button><button type="button" data-select="pit-ten" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.06),rgba(0,240,104,.05))"><b>PIT@TEN</b><span>0¢</span></button><button type="button" data-select="nyg-dal" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.06),rgba(0,240,104,.05))"><b>NYG@DAL</b><span>0¢</span></button><button type="button" data-select="lv-ari" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.40),rgba(0,240,104,.05))"><b>LV@ARI</b><span>1¢</span></button><button type="button" data-select="det-chi" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.40),rgba(0,240,104,.05))"><b>DET@CHI</b><span>1¢</span></button><button type="button" data-select="den-ne" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.40),rgba(0,240,104,.05))"><b>DEN@NE</b><span>1¢</span></button><button type="button" data-select="phi-sf" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.06),rgba(0,240,104,.05))"><b>PHI@SF</b><span>0¢</span></button><button type="button" data-select="hou-gb" data-scroll="#room" style="background:linear-gradient(180deg,rgba(245,200,66,0.23),rgba(0,240,104,.05))"><b>HOU@GB</b><span>0.5¢</span></button></div></div>
+      <div><div class="sub">WHERE THE MONEY IS · POLYMARKET VOLUME</div><div class="volbars" style="margin-top:10px"><div class="volrow"><span>NYG @ DET</span><span class="track"><i style="width:100%"></i></span><span class="vv">$385k</span></div><div class="volrow"><span>BAL @ CIN</span><span class="track"><i style="width:76%"></i></span><span class="vv">$18k</span></div><div class="volrow"><span>BUF @ MIA</span><span class="track"><i style="width:71%"></i></span><span class="vv">$10k</span></div><div class="volrow"><span>KC @ LAC</span><span class="track"><i style="width:68%"></i></span><span class="vv">$6k</span></div><div class="volrow"><span>PIT @ TEN</span><span class="track"><i style="width:67%"></i></span><span class="vv">$6k</span></div></div></div>
     </div>
   </div>
 
@@ -532,6 +564,12 @@
         <div class="panel-h"><div><h2>GAP LEADERS</h2><div class="sub">BIGGEST PRICE GAPS · LIVE DEC 28 · 1:06 PM CT</div></div></div>
         <div class="leaders"><button type="button" class="leader" data-select="kc-lac"><span><span class="lm">KC @ LAC</span><br><span class="lw">SAT JAN 2 · 10:00 PM CT · K 76.5¢ · P 75.5¢</span></span><span class="lg">1¢</span></button><button type="button" class="leader" data-select="lv-ari"><span><span class="lm">LV @ ARI</span><br><span class="lw">SUN JAN 3 · 6:05 PM CT · K 69.5¢ · P 70.5¢</span></span><span class="lg">1¢</span></button><button type="button" class="leader" data-select="det-chi"><span><span class="lm">DET @ CHI</span><br><span class="lw">SUN JAN 3 · 6:25 PM CT · K 36.5¢ · P 35.5¢</span></span><span class="lg">1¢</span></button><button type="button" class="leader" data-select="den-ne"><span><span class="lm">DEN @ NE</span><br><span class="lw">SUN JAN 3 · 10:20 PM CT · K 61.5¢ · P 60.5¢</span></span><span class="lg">1¢</span></button><button type="button" class="leader" data-select="ind-cle"><span><span class="lm">IND @ CLE</span><br><span class="lw">SUN JAN 3 · 3:00 PM CT · K 31¢ · P 31.5¢</span></span><span class="lg">0.5¢</span></button><button type="button" class="leader" data-select="sea-car"><span><span class="lm">SEA @ CAR</span><br><span class="lw">SUN JAN 3 · 3:00 PM CT · K 62¢ · P 62.5¢</span></span><span class="lg">0.5¢</span></button></div>
         <p class="price-note">Tap a game — fingerprint, line, bars and verdict answer for it. Gap = |Kalshi mid − Polymarket| on the away team.</p>
+      </section>
+      <section class="panel" aria-label="Agreement and volume">
+        <div class="panel-h"><div><h2>AGREEMENT + VOLUME</h2><div class="sub">HOW MUCH THE MARKETS AGREE · LIVE</div></div></div>
+        <div class="agree-bars"><div class="ab"><div class="av">92%</div><div class="al">AVG AGREEMENT</div></div><div class="ab"><div class="av">7</div><div class="al">DEAD EVEN</div></div><div class="ab"><div class="av">4</div><div class="al">AT BIGGEST GAP</div></div></div>
+        <div class="volbars" style="margin-top:16px"><div class="volrow"><span>NYG @ DET</span><span class="track"><i style="width:100%"></i></span><span class="vv">$385k</span></div><div class="volrow"><span>BAL @ CIN</span><span class="track"><i style="width:76%"></i></span><span class="vv">$18k</span></div><div class="volrow"><span>BUF @ MIA</span><span class="track"><i style="width:71%"></i></span><span class="vv">$10k</span></div><div class="volrow"><span>KC @ LAC</span><span class="track"><i style="width:68%"></i></span><span class="vv">$6k</span></div><div class="volrow"><span>PIT @ TEN</span><span class="track"><i style="width:67%"></i></span><span class="vv">$6k</span></div></div>
+        <p class="price-note">Agreement = 100 minus gap scaled to a 5¢ ceiling, averaged over games priced on both markets. Volume bars are Polymarket volume, log scale. Model 🔒 locked.</p>
       </section>
     </div>
   </div>
