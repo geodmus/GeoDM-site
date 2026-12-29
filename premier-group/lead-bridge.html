@@ -6,8 +6,7 @@
 // Lead bridge: premiergroup.geodm.us embeds this page (geodm.us origin,
 // already activated for the site's form endpoint since Dec 24, 2026) in a
 // hidden iframe and postMessages the lead. This page relays it to the same
-// inbox as geodm.us/contact + /ai: geodmus@gmail.com. No activation step
-// exists on this origin. Only Premier Group / GeoDMus origins may use it.
+// destination hello@geodm.us (MX forwards to Gio's Gmail). Only Premier Group / GeoDMus origins may use it.
 (function(){
   var ALLOWED = {
     'https://premiergroup.geodm.us': true,
@@ -42,7 +41,7 @@
       _template: 'table',
       _captcha: 'false'
     };
-    fetch('https://formsubmit.co/ajax/geodmus@gmail.com', {
+    fetch('https://formsubmit.co/ajax/hello@geodm.us', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
