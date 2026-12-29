@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Premier Group lead bridge</title>
+<meta name="robots" content="noindex,nofollow"></head>
+<body>
+<script>
+// Lead bridge: premiergroup.geodm.us embeds this page (geodm.us origin,
+// already activated for the site's form endpoint since Dec 24, 2026) in a
+// hidden iframe and postMessages the lead. This page relays it to the same
+// inbox as geodm.us/contact + /ai: geodmus@gmail.com. No activation step
+// exists on this origin. Only Premier Group / GeoDMus origins may use it.
+(function(){
+  var ALLOWED = {
+    'https://premiergroup.geodm.us': true,
+    'https://geodm.us': true,
+    'https://www.geodm.us': true
+  };
+  function clean(v, max){ return String(v == null ? '' : v).slice(0, max).trim(); }
+  window.addEventListener('message', function(ev){
+    if (!ALLOWED[ev.origin]) return;
+    var d = ev.data || {};
+    if (d.type !== 'premier-lead' || !d.id) return;
+    function reply(ok, error){
+      ev.source.postMessage({ type: 'premier-lead-result', id: d.id, ok: !!ok, error: error || null }, ev.origin);
+    }
+    var p = d.payload || {};
+    var name = clean(p.name, 120), contact = clean(p.contact, 160);
+    if (!name || !contact) { reply(false, 'name_contact_required'); return; }
+    if (p._honey) { reply(true); return; }
+    var leadType = clean(p.lead_type, 80) || 'General';
+    var data = {
+      lead_type: leadType,
+      name: name,
+      contact: contact,
+      property: clean(p.property, 240) || '(n/a)',
+      situation_or_goal: clean(p.situation_or_goal, 240),
+      timeline: clean(p.timeline, 120),
+      preferred_language: clean(p.preferred_language, 60),
+      notes: clean(p.notes, 2000),
+      summary: clean(p.summary, 6000),
+      page: 'premiergroup.geodm.us',
+      _subject: ('Premier Group ' + leadType + ' lead — ' + name).slice(0, 180),
+      _template: 'table',
+      _captcha: 'false'
+    };
+    fetch('https://formsubmit.co/ajax/geodmus@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){
+        if (res.ok && res.j && String(res.j.success) === 'true') reply(true);
+        else reply(false, (res.j && res.j.message) ? String(res.j.message).slice(0, 200) : 'rejected');
+      })
+      .catch(function(){ reply(false, 'network'); });
+  });
+  // Tell the parent page we are ready (parent also times out gracefully).
+  if (window.parent !== window) {
+    ['https://premiergroup.geodm.us','https://geodm.us','https://www.geodm.us'].forEach(function(o){
+      window.parent.postMessage({ type: 'premier-lead-bridge-ready' }, o);
+    });
+  }
+})();
+</script>
+</body></html>

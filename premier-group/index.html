@@ -1063,29 +1063,55 @@ $('#dlBtn').addEventListener('click',function(){
   a.download='premier-group-inquiry.txt';document.body.appendChild(a);a.click();a.remove();
   $('#toast').textContent='✓ Downloaded premier-group-inquiry.txt';
 });
-/* live lead delivery -> same FormSubmit endpoint as geodm.us/contact + /ai */
+/* Lead delivery: hidden bridge iframe on geodm.us (origin already activated
+   Dec 24, 2026) relays to geodmus@gmail.com — no activation step on the
+   premiergroup subdomain. Fallback: structured mailto + copy summary. */
+function sendLeadViaBridge(data){
+  return new Promise(function(resolve,reject){
+    var id='lead-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+    var frame=document.createElement('iframe');
+    frame.style.display='none'; frame.setAttribute('aria-hidden','true');
+    frame.src='https://geodm.us/premier-group/lead-bridge.html';
+    var done=false;
+    function finish(ok,err){ if(done)return; done=true;
+      window.removeEventListener('message',onMsg);
+      if(frame.parentNode)frame.parentNode.removeChild(frame);
+      if(ok)resolve(); else reject(new Error(err||'bridge')); }
+    function onMsg(ev){
+      if(ev.origin!=='https://geodm.us')return;
+      var d=ev.data||{};
+      if(d.type==='premier-lead-result'&&d.id===id)finish(d.ok,d.error);
+    }
+    window.addEventListener('message',onMsg);
+    frame.onload=function(){
+      try{ frame.contentWindow.postMessage({type:'premier-lead',id:id,payload:data},'https://geodm.us'); }
+      catch(e){ finish(false,'postmessage'); }
+    };
+    frame.onerror=function(){ finish(false,'bridge_load'); };
+    document.body.appendChild(frame);
+    setTimeout(function(){ finish(false,'timeout'); },30000);
+  });
+}
 $('#sendBtn').addEventListener('click',function(){
   var btn=this, name=$('#fName').value.trim(), contact=$('#fContact').value.trim();
   if(!name||!contact){$('#toast').textContent='Add your name and a phone or email so we can reach you.';(!name?$('#fName'):$('#fContact')).focus();return;}
   if(mode==='sell'&&!$('#fAddr').value.trim()){$('#toast').textContent='Add the property address & city so we can run your numbers.';$('#fAddr').focus();return;}
   if($('#fHoney').value){return;}
   var type=mode==='sell'?'Seller':(mode==='credit'?'Credit rebuilding / loan readiness':'Buyer');
-  btn.disabled=true; btn.textContent='Sending…';
+  var sum=summary();
+  btn.disabled=true; btn.textContent='Sending\u2026';
   var data={lead_type:type,name:name,contact:contact,
     property:mode==='sell'?$('#fAddr').value.trim():'(n/a)',
     situation_or_goal:$('#fSit').value,timeline:$('#fWhen').value,
     preferred_language:$('#fLang').value,notes:$('#fNotes').value.trim(),
-    summary:summary(),page:'premiergroup.geodm.us',
-    _subject:'Premier Group '+type+' lead — '+name,_template:'table',_captcha:'false'};
-  fetch('https://formsubmit.co/ajax/geodmus@gmail.com',{method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify(data)})
-  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-  .then(function(j){if(j&&j.success==='false')throw new Error('rejected');
-    btn.textContent='✓ Sent — we reply within one business day';
-    $('#toast').textContent='✓ Got it, '+name.split(' ')[0]+'. Your summary is in our inbox.';})
-  .catch(function(){btn.disabled=false;btn.textContent='Send to Premier Group →';
-    $('#toast').innerHTML='That didn’t go through — email us at <a href="mailto:hello@geodm.us" style="color:var(--gold2);font-weight:700">hello@geodm.us</a> or copy the summary above and send it our way.';});
+    summary:sum,page:'premiergroup.geodm.us'};
+  sendLeadViaBridge(data)
+  .then(function(){
+    btn.textContent='\u2713 Sent \u2014 we reply within one business day';
+    $('#toast').textContent='\u2713 Got it, '+name.split(' ')[0]+'. Your summary is in our inbox.';})
+  .catch(function(){btn.disabled=false;btn.textContent='Send to Premier Group \u2192';
+    var mail='mailto:hello@geodm.us?subject='+encodeURIComponent('Premier Group '+type+' lead \u2014 '+name)+'&body='+encodeURIComponent(sum);
+    $('#toast').innerHTML='That didn\u2019t go through \u2014 <a href="'+mail+'" style="color:var(--gold2);font-weight:700">tap here to email your summary to hello@geodm.us</a>, or copy the summary above and send it our way.';});
 });
 summary();
 </script>
