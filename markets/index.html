@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- geodmus-markets-v13-nav-dropdown -->
+<!-- geodmus-markets-v14-phone-graphs-top -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -533,6 +533,25 @@
     .mobile-menu .sep{height:1px;background:var(--line);margin:4px 2px}
   }
 
+  /* v14: phone only — fingerprint + line graph up top, right after Room
+     title, before Board Pulse and long board. iPad/desktop untouched. */
+  @media(max-width:760px){
+    main.wrap{display:flex;flex-direction:column;gap:18px}
+    main.wrap>*{order:20}
+    main.wrap>.hero{order:1}
+    .room-head,.room-grid,.rail{display:contents}
+    .room-head>div:first-child{order:2;margin-top:14px}
+    .room-head>div:first-child>.pulse{display:none}
+    .rail>.panel[aria-label="Model fingerprint"]{order:3}
+    .rail>.panel[aria-label="Price movement"]{order:4}
+    .room-head>.pulse{order:5}
+    .room-grid>section[aria-label="Model versus market board"]{order:6}
+    .rail>.panel[aria-label="Gap leaders"]{order:7}
+    .rail>.panel[aria-label="Agreement and volume"]{order:8}
+    .room-grid>.kick-panel{order:9}
+    #more{order:10}#cards{order:11}#plain{order:12}.plain{order:13}.cta{order:14}
+  }
+
 </style>
 </head>
 <body>
@@ -603,7 +622,7 @@
       </div>
 
       <div class="tug" aria-label="Win probability tug of war">
-        <div class="tug-labels"><span class="l">DET <span data-count="36">36</span>%</span><span class="r">CHI <span data-count="64">64</span>%</span></div>
+        <div class="tug-labels"><span class="l">DET <span data-count="36">0</span>%</span><span class="r">CHI <span data-count="64">0</span>%</span></div>
         <div class="tug-bar"><div class="tug-det" id="tugDet"></div><div class="tug-chi"></div></div>
         <div class="tug-cap"><span>LIONS WIN CHANCE — MARKET</span><span>BEARS WIN CHANCE — MARKET</span></div>
       </div>
