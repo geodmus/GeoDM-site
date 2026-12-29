@@ -112,6 +112,16 @@ footer{background:var(--d2);border-top:1px solid rgba(0,200,212,.1);padding:56px
 .skip-link{position:absolute;top:-100%;left:0;background:var(--m);color:var(--w);padding:12px 20px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none;z-index:999;transition:top .2s}.skip-link:focus{top:0}:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:2px}
 @media(prefers-reduced-motion:reduce){.ticker{animation:none;transform:none}}
 @media(max-width:480px){.fg{grid-template-columns:1fr!important}.hero{min-height:auto}.lbl{letter-spacing:2px}.sec-lbl{letter-spacing:2px}}
+
+.price-anchor{display:inline-block;margin-top:18px;padding:10px 16px;border:1px solid rgba(0,210,90,.45);color:#00f068;font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:12px;border-radius:999px}
+.proof-strip{background:#04140a;border-top:1px solid rgba(0,210,90,.3);border-bottom:1px solid rgba(0,210,90,.3);padding:34px 40px}
+.proof-inner{max-width:1100px;margin:0 auto}.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.proof-card{display:block;text-decoration:none;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;color:#fff}.proof-card b{font-family:'Bebas Neue';font-size:30px;letter-spacing:1px}.proof-card span{display:block;color:#a7b0a4;margin-top:6px;line-height:1.5}.proof-card em{color:#00f068;font-style:normal;font-weight:800}
+.bilingual{display:inline-block;margin-top:18px;color:#fff;border:1px solid rgba(204,45,143,.55);padding:9px 14px;border-radius:999px;font-weight:700}
+.sticky-cta{display:none}
+details.web3-more{margin:24px 0}details.web3-more summary{cursor:pointer;color:#00f068;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:16px;border:1px solid rgba(0,210,90,.35);border-radius:12px}
+@media(max-width:820px){.proof-grid{grid-template-columns:1fr}.proof-strip{padding:28px 20px}}
+@media(max-width:768px){body{padding-bottom:76px}.sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:120;background:#00d25a;color:#04140a;text-decoration:none;font-weight:900;letter-spacing:1px;text-transform:uppercase;justify-content:center;padding:16px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}}
 </style>
 <style id="geodmus-bridge">/* GEODMUS design bridge: emerald (new) x teal/magenta (heritage) */
 .nav-links a[href="/ai/"],.nav-links a[href="/markets/"]{color:#00d25a!important;font-weight:700}
@@ -211,7 +221,7 @@ footer a:hover{color:#00f068!important}
   <div class="hero-inner">
     <div class="lbl">What We Do</div>
     <h1>FOUR<br/><span class="h1c">PILLARS.</span><br/>ONE<br/><span class="h1m">PARTNER.</span></h1>
-    <p class="hero-sub">Every service we offer exists for one reason — to grow your business. No fluff. No filler. Just the stack that actually moves the needle.</p>
+    <p class="hero-sub">Every service we offer exists for one reason — to grow your business. No fluff. No filler. Just the stack that actually moves the needle.</p><div><span class="bilingual">English / Español — Chicago &amp; Chicagoland</span></div><div><a class="price-anchor" href="pricing.html">Sites from $1,200 · Retainers from $799/mo</a></div>
   </div>
 </section>
 
@@ -220,11 +230,16 @@ footer a:hover{color:#00f068!important}
   <span>Web Design</span><span class="dot">◆</span><span>AI Automation</span><span class="dot">◆</span><span>Marketing</span><span class="dot">◆</span><span>Web3</span><span class="dot">◆</span><span>Bitcoin</span><span class="dot">◆</span><span>Ethereum</span><span class="dot">◆</span><span>Solana</span><span class="dot">◆</span><span>Agentic AI</span><span class="dot">◆</span><span>Prediction Markets</span><span class="dot">◆</span><span>GeoDMus</span><span class="dot">◆</span>
 </div></div>
 
+<section class="proof-strip"><div class="proof-inner"><div class="lbl">Live Proof — Not Promises</div><div class="proof-grid">
+<a class="proof-card" href="/markets/"><b>GEODMUS MARKETS</b><span>Prediction-market board, live now.</span><em>Live →</em></a>
+<a class="proof-card" href="/ai/agents/"><b>AGENTIC AI</b><span>Agents working brands in public, human-approved.</span><em>Live →</em></a>
+<a class="proof-card" href="https://premiertax.geodm.us"><b>PREMIER TAX</b><span>2537 W 79th St, Chicago · (312) 610-3838</span><em>Live →</em></a>
+</div></div></section>
 <div class="pill-nav">
-  <a href="#web-design" class="on">🌐 Web Design</a>
-  <a href="#ai-automation">⚡ AI Automation</a>
-  <a href="#marketing">📧 Marketing</a>
-  <a href="#web3">🔗 Web3</a>
+  <a href="#web-design" class="on">Web Design</a>
+  <a href="#ai-automation">AI Automation</a>
+  <a href="#marketing">Marketing</a>
+  <a href="#web3">Web3</a>
 </div>
 
 <!-- PILLAR 01 -->
@@ -235,16 +250,16 @@ footer a:hover{color:#00f068!important}
     <div>
       <div class="lbl">Pillar One</div>
       <h2>WEBSITE DESIGN<br/><span class="h2c">& DEVELOPMENT</span></h2>
-      <p class="pdesc">Your website is your hardest working employee — open 24/7, never late, never off-message. We build sites that don't just look good. They convert. Mobile-first, SEO-ready, built to grow.</p>
+      <p class="pdesc">Your website is your hardest working employee — open 24/7, never late, never off-message. We build sites that don't just look good. They convert. Mobile-first, SEO-ready, built to grow.</p><a class="price-anchor" href="pricing.html">Website Only from $1,200</a>
     </div>
   </div>
   <div class="sgrid fu">
-    <div class="scard"><div class="sico">🏪</div><h4>Local Business Sites</h4><p>5-page professional sites for barbershops, salons, gyms, restaurants, and clinics. Fast to build, fast to load, built to book.</p></div>
-    <div class="scard m"><div class="sico">🛒</div><h4>E-Commerce Stores</h4><p>Full online stores with product pages, cart, checkout, and inventory. Custom code, Shopify, or WooCommerce.</p></div>
-    <div class="scard g"><div class="sico">🚀</div><h4>Landing Pages & Funnels</h4><p>High-conversion pages built around one goal — get the lead, book the call, make the sale.</p></div>
-    <div class="scard"><div class="sico">📅</div><h4>Booking & Appointment Sites</h4><p>Integrated booking connected to your calendar. Clients book themselves. You focus on the work.</p></div>
-    <div class="scard m"><div class="sico">🏗️</div><h4>Marketplace Platforms</h4><p>Full marketplace builds for multi-vendor platforms and peer-to-peer commerce. Built for scale from day one.</p></div>
-    <div class="scard g"><div class="sico">🔗</div><h4>Web3-Enabled Sites</h4><p>Crypto payments, wallet connect, token-gated content, and NFT integration built into the frontend.</p></div>
+    <div class="scard"><div class="sico" aria-hidden="true">◆</div><h4>Local Business Sites</h4><p>5-page professional sites for barbershops, salons, gyms, restaurants, and clinics. Fast to build, fast to load, built to book.</p></div>
+    <div class="scard m"><div class="sico" aria-hidden="true">◆</div><h4>E-Commerce Stores</h4><p>Full online stores with product pages, cart, checkout, and inventory. Custom code, Shopify, or WooCommerce.</p></div>
+    <div class="scard g"><div class="sico" aria-hidden="true">◆</div><h4>Landing Pages & Funnels</h4><p>High-conversion pages built around one goal — get the lead, book the call, make the sale.</p></div>
+    <div class="scard"><div class="sico" aria-hidden="true">◆</div><h4>Booking & Appointment Sites</h4><p>Integrated booking connected to your calendar. Clients book themselves. You focus on the work.</p></div>
+    <div class="scard m"><div class="sico" aria-hidden="true">◆</div><h4>Marketplace Platforms</h4><p>Full marketplace builds for multi-vendor platforms and peer-to-peer commerce. Built for scale from day one.</p></div>
+    <div class="scard g"><div class="sico" aria-hidden="true">◆</div><h4>Web3-Enabled Sites</h4><p>Crypto payments, wallet connect, token-gated content, and NFT integration built into the frontend.</p></div>
   </div>
   <div class="pgrid fu">
     <div class="pblock"><div class="pn">01</div><div class="pt"><h5>Discovery & Strategy</h5><p>We learn your business before writing a single line of code. Strategy first, always.</p></div></div>
@@ -252,7 +267,7 @@ footer a:hover{color:#00f068!important}
     <div class="pblock"><div class="pn">03</div><div class="pt"><h5>Build & Test</h5><p>Mobile-first development, speed optimization, SEO foundations, cross-device testing.</p></div></div>
     <div class="pblock"><div class="pn">04</div><div class="pt"><h5>Launch & Maintain</h5><p>We deploy, monitor, and keep your site updated. You own everything. We keep it running clean.</p></div></div>
   </div>
-  <div class="tags fu"><span class="tag">Custom HTML/CSS/JS</span><span class="tag">Shopify</span><span class="tag">WordPress</span><span class="tag">Mobile-First</span><span class="tag">SEO Ready</span><span class="tag">Speed Optimized</span><span class="tag">Booking Integration</span><span class="tag">Netlify Deploy</span></div>
+  <div class="tags fu"><span class="tag">Custom HTML/CSS/JS</span><span class="tag">Shopify</span><span class="tag">WordPress</span><span class="tag">Mobile-First</span><span class="tag">SEO Ready</span><span class="tag">Speed Optimized</span><span class="tag">Booking Integration</span><span class="tag">GitHub Pages + Cloudflare</span></div>
 </div>
 </section>
 
@@ -271,20 +286,20 @@ footer a:hover{color:#00f068!important}
     <div>
       <div class="lbl m">Pillar Two</div>
       <h2>AI AUTOMATION<br/><span class="h2m">& SYSTEMS</span></h2>
-      <p class="pdesc">Your business should run even when you're not. We build the automations and systems that handle the repetitive work — so your time goes to the things only you can do.</p>
+      <p class="pdesc">Your business should run even when you're not. We build the automations and systems that handle the repetitive work — so your time goes to the things only you can do.</p><a class="price-anchor" href="pricing.html">Automation in Launchpad from $799/mo</a>
     </div>
   </div>
   <div class="sgrid fu">
-    <div class="scard m"><div class="sico">🤖</div><h4>AI Lead Follow-Up</h4><p>Automated branded response within minutes of a lead coming in. Zapier-powered, personalized, on brand.</p></div>
-    <div class="scard"><div class="sico">📲</div><h4>SMS & DM Automation</h4><p>ManyChat flows for Instagram and SMS sequences that handle first contact and drive bookings — 24/7.</p></div>
-    <div class="scard g"><div class="sico">📅</div><h4>Booking Automation</h4><p>Calendly integrations with confirmations, reminders, and follow-ups — automated from first click to appointment.</p></div>
-    <div class="scard"><div class="sico">📞</div><h4>AI PHONE RECEPTIONIST</h4><p>Never miss a call again. Our AI Receptionist answers every call 24/7 — books appointments directly to your calendar, handles customer questions naturally, and sends SMS confirmations automatically. Available in English and Español.</p></div>
-    <div class="scard"><div class="sico">🔁</div><h4>CRM & Pipeline Flows</h4><p>Connect leads to your CRM automatically. Tag, segment, and trigger follow-up sequences based on pipeline stage.</p></div>
-    <div class="scard m"><div class="sico">📧</div><h4>Email Sequences</h4><p>Welcome series, nurture sequences, re-engagement campaigns — running on autopilot and converting while you sleep.</p></div>
-    <div class="scard g"><div class="sico">⚙️</div><h4>Multi-Step Zapier Flows</h4><p>Complex automations connecting Gmail, Stripe, Calendly, CRM, and more into one seamless operation.</p></div>
+    <div class="scard m"><div class="sico" aria-hidden="true">◆</div><h4>AI Lead Follow-Up</h4><p>Automated branded response within minutes of a lead coming in. Zapier-powered, personalized, on brand.</p></div>
+    <div class="scard"><div class="sico" aria-hidden="true">◆</div><h4>SMS & DM Automation</h4><p>ManyChat flows for Instagram and SMS sequences that handle first contact and drive bookings — 24/7.</p></div>
+    <div class="scard g"><div class="sico" aria-hidden="true">◆</div><h4>Booking Automation</h4><p>Calendly integrations with confirmations, reminders, and follow-ups — automated from first click to appointment.</p></div>
+    <div class="scard"><div class="sico" aria-hidden="true">◆</div><h4>AI PHONE RECEPTIONIST</h4><p>Never miss a call again. Our AI Receptionist answers every call 24/7 — books appointments directly to your calendar, handles customer questions naturally, and sends SMS confirmations automatically. Available in English and Español.</p></div>
+    <div class="scard"><div class="sico" aria-hidden="true">◆</div><h4>CRM & Pipeline Flows</h4><p>Connect leads to your CRM automatically. Tag, segment, and trigger follow-up sequences based on pipeline stage.</p></div>
+    <div class="scard m"><div class="sico" aria-hidden="true">◆</div><h4>Email Sequences</h4><p>Welcome series, nurture sequences, re-engagement campaigns — running on autopilot and converting while you sleep.</p></div>
+    <div class="scard g"><div class="sico" aria-hidden="true">◆</div><h4>Multi-Step Zapier Flows</h4><p>Complex automations connecting Gmail, Stripe, Calendly, CRM, and more into one seamless operation.</p></div>
   </div>
   <div class="csb cb fu">
-    <div class="csb-ico">🧠</div>
+    <div class="csb-ico" aria-hidden="true">◆</div>
     <div>
       <div class="csb-hd"><h4>Agentic AI Systems</h4><span class="badge c">Live Now</span></div>
       <p>The next evolution of automation isn't a flow — it's an agentic system, and ours are live. Our agents create content, work leads, and answer customers for four brands in public, every day — with a human approving everything before it ships. Now we build yours. <a href="/ai/agents/" style="color:var(--c);font-weight:700">Meet the agents →</a></p>
@@ -320,16 +335,16 @@ footer a:hover{color:#00f068!important}
     <div>
       <div class="lbl">Pillar Three</div>
       <h2>MARKETING<br/><span class="h2c">& SOCIAL</span></h2>
-      <p class="pdesc">Having a great business that nobody knows about is a tragedy. We fix that. Email campaigns that get opened. Content that stops the scroll. Ads that actually convert.</p>
+      <p class="pdesc">Having a great business that nobody knows about is a tragedy. We fix that. Email campaigns that get opened. Content that stops the scroll. Ads that actually convert.</p><a class="price-anchor" href="pricing.html">Launchpad $799/mo · Growth $1,599/mo · Empire $2,999/mo</a>
     </div>
   </div>
   <div class="sgrid fu">
-    <div class="scard"><div class="sico">📱</div><h4>Social Media Management</h4><p>Strategy, content creation, scheduling, and engagement across Instagram, X, Facebook, and more.</p></div>
-    <div class="scard m"><div class="sico">✉️</div><h4>Email Marketing</h4><p>Welcome sequences to newsletters to re-engagement campaigns. We write, design, and track what converts.</p></div>
-    <div class="scard g"><div class="sico">🎯</div><h4>Paid Ads — Meta & Google</h4><p>Targeted campaigns on Facebook, Instagram, and Google reaching people already looking for what you offer.</p></div>
-    <div class="scard"><div class="sico">🎬</div><h4>Reels & Short Video</h4><p>Script, produce, and publish short-form video built for the algorithm. AI-assisted, high quality, low cost.</p></div>
-    <div class="scard m"><div class="sico">🔍</div><h4>SEO & Content Strategy</h4><p>On-page SEO, keyword strategy, and content planning that builds organic visibility over time.</p></div>
-    <div class="scard g"><div class="sico">📊</div><h4>Analytics & Reporting</h4><p>Monthly performance reports with real data — what's working, what's not, and what we're doing about it.</p></div>
+    <div class="scard"><div class="sico" aria-hidden="true">◆</div><h4>Social Media Management</h4><p>Strategy, content creation, scheduling, and engagement across Instagram, X, Facebook, and more.</p></div>
+    <div class="scard m"><div class="sico" aria-hidden="true">◆</div><h4>Email Marketing</h4><p>Welcome sequences to newsletters to re-engagement campaigns. We write, design, and track what converts.</p></div>
+    <div class="scard g"><div class="sico" aria-hidden="true">◆</div><h4>Paid Ads — Meta & Google</h4><p>Targeted campaigns on Facebook, Instagram, and Google reaching people already looking for what you offer.</p></div>
+    <div class="scard"><div class="sico" aria-hidden="true">◆</div><h4>Reels & Short Video</h4><p>Script, produce, and publish short-form video built for the algorithm. AI-assisted, high quality, low cost.</p></div>
+    <div class="scard m"><div class="sico" aria-hidden="true">◆</div><h4>SEO & Content Strategy</h4><p>On-page SEO, keyword strategy, and content planning that builds organic visibility over time.</p></div>
+    <div class="scard g"><div class="sico" aria-hidden="true">◆</div><h4>Analytics & Reporting</h4><p>Monthly performance reports with real data — what's working, what's not, and what we're doing about it.</p></div>
   </div>
   <div class="tags fu"><span class="tag">Instagram</span><span class="tag">X / Twitter</span><span class="tag">Facebook</span><span class="tag">TikTok</span><span class="tag">Meta Ads</span><span class="tag">Google Ads</span><span class="tag">Email Campaigns</span><span class="tag">Reels & Video</span><span class="tag">Metricool</span><span class="tag">Canva</span><a class="tag" href="/ai/" style="text-decoration:none">AI Content Studio →</a></div>
 </div>
@@ -352,7 +367,7 @@ footer a:hover{color:#00f068!important}
       <p class="pdesc">This isn't a trend we jumped on. This is a conviction held since before most people knew what a blockchain was. Real on-chain experience. Zero gimmick.</p>
     </div>
   </div>
-  <div class="w3s fu">
+  <details class="web3-more"><summary>For crypto-native teams — founder note + chains</summary><div class="w3s fu" style="margin-top:18px">
     <div class="slbl">A Note From the Founder</div>
     <p>I've been on-chain since before 2015. <strong>I'm a Bitcoin maximalist</strong> — I believe in sound money, self-custody, and the foundational power of the original chain. But I'm not blind to what's being built everywhere else. <span class="w3sc">Ethereum laid the infrastructure for programmable money. Solana proved speed and scale are possible on-chain. BNB brought DeFi to a global audience who couldn't afford ETH gas fees.</span></p>
     <p><span class="w3sm">Real estate will be tokenized. Business ownership will live on-chain. Decentralized markets will lend, borrow, and exchange digital assets without a middleman.</span> This isn't coming. It's already here — and the businesses that understand it now will have an enormous head start.</p>
@@ -367,26 +382,26 @@ footer a:hover{color:#00f068!important}
     <div class="ccard nft"><div class="csym">NFT</div><div class="cname">NFT Loyalty</div><div class="cdesc">Token-based memberships.</div></div>
     <div class="ccard defi"><div class="csym">DeFi</div><div class="cname">Decen. Finance</div><div class="cdesc">Lend, borrow, earn on-chain.</div></div>
     <div class="ccard tok"><div class="csym">TOKEN</div><div class="cname">Tokenization</div><div class="cdesc">Real assets moving on-chain.</div></div>
-  </div>
+  </div></details>
   <div class="sgrid fu">
-    <div class="scard g"><div class="sico">₿</div><h4>Crypto Payment Integration</h4><p>Accept BTC, ETH, USDC on your site. Coinbase Commerce and Strike. No middleman, no chargebacks.</p></div>
-    <div class="scard m"><div class="sico">🎟️</div><h4>NFT Loyalty Programs</h4><p>Replace punch cards with tokens. Customers hold NFTs that unlock discounts, access, and perks.</p></div>
-    <div class="scard"><div class="sico">🔑</div><h4>Token-Gated Access</h4><p>Members-only content and VIP experiences accessible only to token or NFT holders. Real utility, not hype.</p></div>
-    <div class="scard"><div class="sico">📋</div><h4>Web3 Strategy Consulting</h4><p>We assess your business model and identify exactly where on-chain infrastructure creates real value.</p></div>
-    <div class="scard m"><div class="sico">🏗️</div><h4>Decentralized Marketplace Dev</h4><p>Custom marketplace builds with wallet connect, on-chain transfers, and smart contract integration.</p></div>
-    <div class="scard g"><div class="sico">🪙</div><h4>Token & Tokenization Strategy</h4><p>From loyalty tokens to real asset tokenization — model design, economics, and launch strategy.</p></div>
+    <div class="scard g"><div class="sico" aria-hidden="true">◆</div><h4>Crypto Payment Integration</h4><p>Accept BTC, ETH, USDC on your site. Coinbase Commerce and Strike. No middleman, no chargebacks.</p></div>
+    <div class="scard m"><div class="sico" aria-hidden="true">◆</div><h4>NFT Loyalty Programs</h4><p>Replace punch cards with tokens. Customers hold NFTs that unlock discounts, access, and perks.</p></div>
+    <div class="scard"><div class="sico" aria-hidden="true">◆</div><h4>Token-Gated Access</h4><p>Members-only content and VIP experiences accessible only to token or NFT holders. Real utility, not hype.</p></div>
+    <div class="scard"><div class="sico" aria-hidden="true">◆</div><h4>Web3 Strategy Consulting</h4><p>We assess your business model and identify exactly where on-chain infrastructure creates real value.</p></div>
+    <div class="scard m"><div class="sico" aria-hidden="true">◆</div><h4>Decentralized Marketplace Dev</h4><p>Custom marketplace builds with wallet connect, on-chain transfers, and smart contract integration.</p></div>
+    <div class="scard g"><div class="sico" aria-hidden="true">◆</div><h4>Token & Tokenization Strategy</h4><p>From loyalty tokens to real asset tokenization — model design, economics, and launch strategy.</p></div>
   </div>
   <div class="csb mb fu">
-    <div class="csb-ico">📊</div>
+    <div class="csb-ico" aria-hidden="true">◆</div>
     <div>
-      <div class="csb-hd"><h4>Prediction Market Integration</h4><span class="badge m">Coming 2026</span></div>
-      <p>Prediction markets like Polymarket and Kalshi aren't gambling — they're information infrastructure. On-chain markets where participants stake real capital on future outcomes generate the most accurate forecasts available. We're building integration strategies connecting your business to this emerging layer — from content strategy to prediction mechanics built directly into your on-chain product. The crowd knows things. We'll help you use that signal.</p>
+      <div class="csb-hd"><h4>Prediction Market Integration</h4><span class="badge c">Live Now</span></div>
+      <p>Prediction markets like Polymarket and Kalshi aren't gambling — they're information infrastructure. On-chain markets where participants stake real capital on future outcomes generate the most accurate forecasts available. Our Markets board is live now at <a href="/markets/" style="color:var(--c);font-weight:700">geodm.us/markets</a> — and we build integration strategies connecting your business to this layer, from content strategy to prediction mechanics in your on-chain product. The crowd knows things. We'll help you use that signal.</p>
     </div>
   </div>
   <div class="w3co fu">
     <p><strong>For the crypto-native reading this:</strong> We see you. We're not here to explain what a wallet is or sell you on why Bitcoin matters. <span class="w3com">We're here to build.</span> GeoDMus is one of the only agencies in the Chicago market with real on-chain experience and zero gimmick about it. If you have a Web3 project that needs a full-stack digital partner — let's talk.</p>
   </div>
-  <div class="tags fu"><span class="tag">Bitcoin</span><span class="tag">Ethereum</span><span class="tag">Solana</span><span class="tag">BNB Chain</span><span class="tag">USDC / USDT</span><span class="tag">Coinbase Commerce</span><span class="tag">Strike</span><span class="tag">NFT Contracts</span><span class="tag">Wallet Connect</span><span class="tag">DeFi</span><span class="tag m">Smart Contracts</span><span class="tag m">Token Strategy</span><span class="tag m">Prediction Markets — Coming 2026</span></div>
+  <div class="tags fu"><span class="tag">Bitcoin</span><span class="tag">Ethereum</span><span class="tag">Solana</span><span class="tag">BNB Chain</span><span class="tag">USDC / USDT</span><span class="tag">Coinbase Commerce</span><span class="tag">Strike</span><span class="tag">NFT Contracts</span><span class="tag">Wallet Connect</span><span class="tag">DeFi</span><span class="tag m">Smart Contracts</span><span class="tag m">Token Strategy</span><span class="tag m"><a href="/markets/" style="color:inherit;text-decoration:none">Prediction Markets — Live →</a></span></div>
 </div>
 </section>
 
@@ -397,6 +412,7 @@ footer a:hover{color:#00f068!important}
   <p style="margin-top:16px;font-size:13px;color:rgba(255,255,255,.3)">¿Prefieres hablar en español? Escríbenos — hello&#64;geodm&#46;us</p>
 </div>
 
+<a class="sticky-cta" href="https://calendly.com/hello-geodm/30min" target="_blank">Book Free Call</a>
 <footer>
   <div class="fg">
     <div class="fb"><div class="fwm">GEODMus</div><span class="fsub">Geo Digital Media</span><p>Your digital growth partner — from local businesses to full venture ecosystems.</p></div>
