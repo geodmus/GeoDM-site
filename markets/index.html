@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- geodmus-markets-v12-tug-toned -->
+<!-- geodmus-markets-v13-nav-dropdown -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -478,22 +478,99 @@
     h1.room-title .mkt{animation:none!important}
   }
 
+  /* v13: clean nav — home logo, Explore dropdown, Data Room button, phone hamburger */
+  .topbar-in{flex-wrap:nowrap!important;gap:12px}
+  a.wordmark{color:var(--ink);text-decoration:none;flex:none}
+  a.wordmark:active{transform:scale(.98)}
+  nav.main{align-items:center;gap:2px;flex-wrap:nowrap}
+  .nav-drop{position:relative}
+  .nav-drop>button{color:var(--mut);background:none;border:0;font:inherit;font-weight:700;font-size:13.5px;
+    padding:9px 12px;border-radius:10px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .nav-drop>button:hover,.nav-drop.open>button{color:var(--ink);background:#121a13}
+  .nav-drop .chev{transition:transform .25s ease;font-size:11px;color:var(--em2)}
+  .nav-drop.open .chev{transform:rotate(180deg)}
+  .nav-menu{position:absolute;top:calc(100% + 10px);right:0;min-width:248px;padding:8px;border-radius:18px;
+    background:rgba(10,14,10,.97);border:1px solid rgba(0,240,104,.28);
+    box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.03) inset;
+    opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;
+    transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:80}
+  .nav-drop.open .nav-menu{opacity:1;visibility:visible;transform:none}
+  .nav-menu a{display:flex!important;align-items:center;justify-content:space-between;gap:14px;
+    min-height:48px;padding:10px 12px!important;border-radius:12px;font-size:14px}
+  .nav-menu a small{color:var(--dim);font-size:10px;font-weight:900;letter-spacing:.1em}
+  .nav-menu a:hover{background:rgba(0,240,104,.09)}
+  .nav-menu .sep{height:1px;background:var(--line);margin:6px 4px}
+  .dr-btn{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 16px;
+    border-radius:999px;background:linear-gradient(180deg,#ffd34d,#f5c842);color:#1a1402!important;
+    font-weight:900;font-size:13.5px;text-decoration:none;white-space:nowrap;
+    box-shadow:0 6px 22px rgba(245,200,66,.28),inset 0 1px 0 rgba(255,255,255,.7)}
+  .dr-btn:active{transform:scale(.97)}
+  .burger{display:none;flex:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--ink);font-size:22px;cursor:pointer;align-items:center;justify-content:center}
+  .burger:active{transform:scale(.95);border-color:var(--em)}
+  .mobile-menu{display:none}
+  @media(max-width:900px){.live-badge{display:none}}
+  @media(max-width:760px){
+    .topbar-in{padding:8px 12px;gap:8px;flex-wrap:wrap!important}
+    .wordmark{font-size:22px!important;order:1}
+    .burger{order:2}.sound-btn{order:3}
+    .dr-btn{order:4;flex:1 1 100%;justify-content:center}
+    .wordmark small{font-size:7.5px;letter-spacing:.26em}
+    nav.main{display:none!important}
+    .burger{display:inline-flex;margin-left:auto}
+    .dr-btn{padding:9px 12px;font-size:12.5px;min-height:48px}
+    .sound-btn{margin-left:0!important;padding:8px 10px;min-height:48px}
+    .mobile-menu{display:block;max-height:0;overflow:hidden;transition:max-height .32s ease;
+      background:rgba(8,11,8,.98)}
+    .mobile-menu.open{max-height:560px;border-top:1px solid var(--line)}
+    .mobile-menu-in{padding:10px 12px 14px;display:flex;flex-direction:column;gap:6px}
+    .mobile-menu a{display:flex;align-items:center;justify-content:space-between;min-height:54px;
+      padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+      color:var(--ink);text-decoration:none;font-weight:800;font-size:16px}
+    .mobile-menu a small{color:var(--dim);font-size:10px;font-weight:900;letter-spacing:.1em}
+    .mobile-menu a:active{transform:scale(.985);border-color:var(--em)}
+    .mobile-menu a.dr-m{background:linear-gradient(180deg,#ffd34d,#f5c842);color:#1a1402;border-color:transparent}
+    .mobile-menu .sep{height:1px;background:var(--line);margin:4px 2px}
+  }
+
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-in">
-    <div class="wordmark"><span class="g">GEO</span>D<span class="m">M</span>US MARKETS<small>CHECK HERE FIRST</small></div>
-    <nav class="main" aria-label="Markets">
+    <a class="wordmark" href="https://geodm.us/" aria-label="GEODMUS home"><span class="g">GEO</span>D<span class="m">M</span>US MARKETS<small>CHECK HERE FIRST</small></a>
+    <nav class="main" aria-label="Site">
       <a class="on" href="#hero">Markets</a>
-      <a href="#room">Board</a>
-      <a href="#more">NFL Board</a>
-      <a href="#plain">How to read</a>
+      <div class="nav-drop">
+        <button type="button" aria-haspopup="true" aria-expanded="false">Explore <span class="chev">▾</span></button>
+        <div class="nav-menu" role="menu">
+          <a href="#room">Board <small>ROOM VS MARKET</small></a>
+          <a href="#more">NFL Board <small>ALL GAMES</small></a>
+          <a href="#plain">How to read <small>PLAIN WORDS</small></a>
+          <div class="sep"></div>
+          <a href="https://geodm.us/ai">Content Studio <small>GEODMUS AI</small></a>
+          <a href="https://geodm.us/ai/agents">AI Agents <small>GEODMUS AI</small></a>
+          <a href="https://geodm.us/">Home <small>GEODM.US</small></a>
+        </div>
+      </div>
     </nav>
+    <a class="dr-btn" href="https://whop.com/the-data-room-75ac" target="_blank" rel="noopener">The Data Room →</a>
     <span class="live-badge">● LIVE · DEC 28 · 1:06 PM CT</span>
     <button class="sound-btn" id="soundBtn" aria-pressed="false" type="button">Sound off</button>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
+  <div class="mobile-menu"><div class="mobile-menu-in">
+    <a href="https://geodm.us/">Home <small>GEODM.US</small></a>
+    <a href="#hero">Markets <small>FEATURED</small></a>
+    <a href="#room">Board <small>ROOM VS MARKET</small></a>
+    <a href="#more">NFL Board <small>ALL GAMES</small></a>
+    <a href="#plain">How to read <small>PLAIN WORDS</small></a>
+    <div class="sep"></div>
+    <a href="https://geodm.us/ai">Content Studio <small>GEODMUS AI</small></a>
+    <a href="https://geodm.us/ai/agents">AI Agents <small>GEODMUS AI</small></a>
+    <a class="dr-m" href="https://whop.com/the-data-room-75ac" target="_blank" rel="noopener">The Data Room <small>ENTER →</small></a>
+  </div></div>
   <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 </header>
 
@@ -526,7 +603,7 @@
       </div>
 
       <div class="tug" aria-label="Win probability tug of war">
-        <div class="tug-labels"><span class="l">DET <span data-count="36">36</span>%</span><span class="r">CHI <span data-count="64">64</span>%</span></div>
+        <div class="tug-labels"><span class="l">DET <span data-count="36">0</span>%</span><span class="r">CHI <span data-count="64">0</span>%</span></div>
         <div class="tug-bar"><div class="tug-det" id="tugDet"></div><div class="tug-chi"></div></div>
         <div class="tug-cap"><span>LIONS WIN CHANCE — MARKET</span><span>BEARS WIN CHANCE — MARKET</span></div>
       </div>
@@ -737,6 +814,33 @@
     this.textContent=soundOn?"Sound on":"Sound off";
     tap();
   });
+
+
+  /* v13 nav: Explore dropdown + phone hamburger */
+  (function(){
+    var drop=document.querySelector(".nav-drop"), burger=document.querySelector(".burger"),
+        menu=document.querySelector(".mobile-menu");
+    function closeDrop(){ if(drop){drop.classList.remove("open");
+      drop.querySelector("button").setAttribute("aria-expanded","false");} }
+    if(drop){
+      var btn=drop.querySelector("button");
+      btn.addEventListener("click",function(e){e.stopPropagation();tap();
+        var open=drop.classList.toggle("open");
+        btn.setAttribute("aria-expanded",String(open));});
+      drop.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeDrop);});
+      document.addEventListener("click",function(e){if(!drop.contains(e.target))closeDrop();});
+    }
+    if(burger&&menu){
+      burger.addEventListener("click",function(){tap();
+        var open=menu.classList.toggle("open");
+        burger.setAttribute("aria-expanded",String(open));
+        burger.textContent=open?"✕":"☰";});
+      menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){
+        menu.classList.remove("open");burger.setAttribute("aria-expanded","false");burger.textContent="☰";});});
+    }
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDrop();
+      if(menu){menu.classList.remove("open");burger.setAttribute("aria-expanded","false");burger.textContent="☰";}}});
+  })();
 
   /* ticker */
   var tickHtml=GAMES.map(function(g){
