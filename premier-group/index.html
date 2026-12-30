@@ -307,6 +307,18 @@ footer p{color:var(--mut2);font-size:13.5px;line-height:1.7;max-width:560px}
 @media(max-width:980px){.credit-grid{grid-template-columns:1fr}.road{grid-template-columns:1fr 1fr}.credit-photo{min-height:380px}}
 @media(max-width:760px){.doors{grid-template-columns:1fr}.paths{grid-template-columns:1fr}}
 @media(max-width:600px){.road{grid-template-columns:1fr}.mode{flex-direction:column}.score-top output{font-size:54px}}
+
+/* Premier custom icon set — replaces emoji (Dec 30) */
+.pg-ic{width:30px;height:30px;color:var(--gold);display:block;filter:drop-shadow(0 2px 10px rgba(217,164,65,.28))}
+.ic{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:linear-gradient(155deg,rgba(217,164,65,.20),rgba(217,164,65,.05));border:1px solid rgba(217,164,65,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.sit .ic{width:48px;height:48px;border-radius:14px}
+.sit .pg-ic{width:26px;height:26px}
+.door .pg-ic{width:32px;height:32px}
+.mode button .pg-ic{width:17px;height:17px;display:inline-block;vertical-align:-3px;margin-right:7px;filter:none}
+.mode button.on .pg-ic{color:inherit}
+.ck svg{width:14px;height:14px;display:block}
+.burger{display:grid;place-items:center}
+.pg-burger{width:24px;height:24px;color:var(--cream);display:block}
 </style>
 </head>
 <body>
@@ -339,7 +351,7 @@ footer p{color:var(--mut2);font-size:13.5px;line-height:1.7;max-width:560px}
         <button id="langEn" class="on">EN</button><button id="langEs">ES</button>
       </div>
       <a class="cta" href="#start" data-en="Get my options" data-es="Ver mis opciones">Get my options</a>
-      <button class="burger" id="burger" aria-label="Open menu">☰</button>
+      <button class="burger" id="burger" aria-label="Open menu"><svg class="pg-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     </div>
     <div class="mobile-menu" id="mobileMenu">
       <a href="#situations">Your situation</a>
@@ -379,19 +391,19 @@ footer p{color:var(--mut2);font-size:13.5px;line-height:1.7;max-width:560px}
         Premier Group helps homeowners in Chicago and Northwest Indiana sell on their terms — facing foreclosure, behind on the mortgage, holding an inherited house, or staring at repairs you don't want to pay for. Plain words. Numbers in writing. You decide. And if the goal is to buy — or buy again — our credit rebuilding and loan-readiness lane gets families ready for FHA and conventional loans, cars and apartments.</p>
       <div class="paths">
         <button class="card sel" data-path="sell">
-          <div class="ic">🏠</div>
+          <div class="ic"><svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.8 9.6v10.2h12.4V9.6"/><path d="M9.8 19.8v-5.4h4.4v5.4"/></svg></div>
           <h3 data-en="I need to sell" data-es="Necesito vender">I need to sell</h3>
           <p data-en="See every path for your house — cash, keep-the-loan, or sell it for more — before you sign anything." data-es="Vea cada camino para su casa — efectivo, mantener el préstamo o vender por más — antes de firmar.">See every path for your house — cash, keep-the-loan, or sell it for more — before you sign anything.</p>
           <div class="go" data-en="Show me my options →" data-es="Ver mis opciones →">Show me my options →</div>
         </button>
                 <button class="card" data-path="credit">
-          <div class="ic">📈</div>
+          <div class="ic"><svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4v15.5h16.5"/><path d="m6.5 15.5 4-4.2 3.2 2.6 5-6.4"/><path d="M15.4 7.3h3.4v3.4"/></svg></div>
           <h3 data-en="Get loan-ready" data-es="Prepárese para el préstamo">Get loan-ready</h3>
           <p data-en="Credit rebuilding with a destination: an FHA or conventional home loan, a car without a punishment rate, an apartment approval." data-es="Reconstrucción de crédito con destino: un préstamo FHA o convencional, un auto sin tasa abusiva, la aprobación de un apartamento.">Credit rebuilding with a destination: an FHA or conventional home loan, a car without a punishment rate, an apartment approval.</p>
           <div class="go" data-en="Rebuild my credit →" data-es="Reconstruir mi crédito →">Rebuild my credit →</div>
         </button>
         <button class="card" data-path="buy">
-          <div class="ic">🔑</div>
+          <div class="ic"><svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.5" r="4.6"/><path d="m11.4 12.1 8-8"/><path d="m16.2 7.3 3 3"/><path d="m13.6 9.9 2.4 2.4"/></svg></div>
           <h3 data-en="I'm a cash buyer" data-es="Soy comprador en efectivo">I'm a cash buyer</h3>
           <p data-en="Get first look at off-market houses in Cook, Lake and Porter County that match your buy box." data-es="Reciba primero las casas fuera del mercado en Cook, Lake y Porter que encajan con su criterio.">Get first look at off-market houses in Cook, Lake and Porter County that match your buy box.</p>
           <div class="go" data-en="Join the buyer list →" data-es="Unirme a la lista →">Join the buyer list →</div>
@@ -553,19 +565,19 @@ footer p{color:var(--mut2);font-size:13.5px;line-height:1.7;max-width:560px}
     <div class="panel" id="roadPanel" aria-live="polite"></div>
 
     <div class="doors">
-      <div class="door"><div class="ic">🏠</div>
+      <div class="door"><div class="ic"><svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.8 9.6v10.2h12.4V9.6"/><path d="M9.8 19.8v-5.4h4.4v5.4"/></svg></div>
         <h3 data-en="Home loans — FHA &amp; conventional" data-es="Préstamos hipotecarios — FHA y convencional">Home loans — FHA &amp; conventional</h3>
         <p data-en="FHA is often the friendlier first door for a rebuilding profile and a smaller down payment. Conventional rewards a stronger score with better pricing. We prepare your file — credit, debts, documents — so the lender sees a borrower, not a risk."
            data-es="FHA suele ser la primera puerta más accesible para un perfil en reconstrucción y un enganche menor. El convencional premia un puntaje más fuerte con mejor precio. Preparamos su expediente para que el prestamista vea un comprador, no un riesgo.">FHA is often the friendlier first door for a rebuilding profile and a smaller down payment. Conventional rewards a stronger score with better pricing. We prepare your file — credit, debts, documents — so the lender sees a borrower, not a risk.</p>
         <div class="look"><b data-en="Lenders look at:" data-es="El prestamista mira:">Lenders look at:</b> <span data-en="payment history, debts vs. income, down payment and reserves, steady documentation." data-es="historial de pagos, deudas vs. ingresos, enganche y reservas, documentos estables.">payment history, debts vs. income, down payment and reserves, steady documentation.</span></div>
       </div>
-      <div class="door"><div class="ic">🚗</div>
+      <div class="door"><div class="ic"><svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15.8 6.2 9.6A2 2 0 0 1 8.1 8.1h7.8a2 2 0 0 1 1.9 1.5l1.7 6.2"/><path d="M3.8 15.8h16.4v3.4h-2.4"/><path d="M3.8 19.2h2.4"/><circle cx="7.4" cy="19.2" r="1.7"/><circle cx="16.6" cy="19.2" r="1.7"/><path d="M9.1 19.2h5.8"/></svg></div>
         <h3 data-en="Car loans" data-es="Préstamos de auto">Car loans</h3>
         <p data-en="Almost anyone can get approved for a car — at a rate that punishes them for years. Rebuilding first, when time allows, is the difference between a payment that builds your life and one that drains it."
            data-es="Casi cualquiera puede ser aprobado para un auto — a una tasa que castiga por años. Reconstruir primero, cuando hay tiempo, es la diferencia entre un pago que construye y uno que drena.">Almost anyone can get approved for a car — at a rate that punishes them for years. Rebuilding first, when time allows, is the difference between a payment that builds your life and one that drains it.</p>
         <div class="look"><b data-en="Lenders look at:" data-es="El prestamista mira:">Lenders look at:</b> <span data-en="score, income, down payment, and how much car the payment really fits." data-es="puntaje, ingresos, enganche y cuánto auto realmente cabe en el pago.">score, income, down payment, and how much car the payment really fits.</span></div>
       </div>
-      <div class="door"><div class="ic">🔑</div>
+      <div class="door"><div class="ic"><svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.5" r="4.6"/><path d="m11.4 12.1 8-8"/><path d="m16.2 7.3 3 3"/><path d="m13.6 9.9 2.4 2.4"/></svg></div>
         <h3 data-en="Apartments &amp; rentals" data-es="Apartamentos y rentas">Apartments &amp; rentals</h3>
         <p data-en="Landlords screen credit and rental history before they ever meet you. A cleaner profile and an organized application packet turn “we'll call you” into keys — and better buildings into real options."
            data-es="Los arrendadores revisan crédito e historial de renta antes de conocerlo. Un perfil más limpio y una solicitud organizada convierten el “le llamamos” en llaves.">Landlords screen credit and rental history before they ever meet you. A cleaner profile and an organized application packet turn “we'll call you” into keys — and better buildings into real options.</p>
@@ -603,10 +615,10 @@ footer p{color:var(--mut2);font-size:13.5px;line-height:1.7;max-width:560px}
         <span class="tag" data-en="Why local matters" data-es="Por qué importa lo local">Why local matters</span>
         <h3 style="font-size:28px;margin:12px 0 8px" data-en="Court dates, taxes, title — handled" data-es="Cortes, impuestos, título — resuelto">Court dates, taxes, title — handled</h3>
         <div class="checks">
-          <div><span class="ck y">✓</span><span><b>Illinois &amp; Indiana closings</b> — attorney + title closings in both states.</span></div>
-          <div><span class="ck y">✓</span><span><b>Back taxes &amp; liens</b> — we pull the picture together before we talk price, so there are no surprises at the table.</span></div>
-          <div><span class="ck y">✓</span><span><b>Bilingual, start to finish</b> — contracts explained in Spanish or English, whichever your family thinks in.</span></div>
-          <div><span class="ck y">✓</span><span><b>Probate &amp; inherited homes</b> — we work with your family's attorney so heirs in two states still close on one date.</span></div>
+          <div><span class="ck y"><svg class="pg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Illinois &amp; Indiana closings</b> — attorney + title closings in both states.</span></div>
+          <div><span class="ck y"><svg class="pg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Back taxes &amp; liens</b> — we pull the picture together before we talk price, so there are no surprises at the table.</span></div>
+          <div><span class="ck y"><svg class="pg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Bilingual, start to finish</b> — contracts explained in Spanish or English, whichever your family thinks in.</span></div>
+          <div><span class="ck y"><svg class="pg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Probate &amp; inherited homes</b> — we work with your family's attorney so heirs in two states still close on one date.</span></div>
         </div>
       </div>
     </div>
@@ -640,13 +652,13 @@ footer p{color:var(--mut2);font-size:13.5px;line-height:1.7;max-width:560px}
         <span class="tag" data-en="Straight talk" data-es="Con claridad">Straight talk</span>
         <h3 style="font-size:32px" data-en="What we are — and aren't" data-es="Lo que somos — y lo que no">What we are — and aren't</h3>
         <div class="checks">
-          <div><span class="ck y">✓</span><span><b>We are</b> a local home-buying team that puts every option in writing and closes through attorney + title.</span></div>
-          <div><span class="ck y">✓</span><span><b>We will</b> tell you when listing with an agent, a loan modification, or doing nothing beats our offer.</span></div>
-          <div><span class="ck y">✓</span><span><b>We coach</b> credit rebuilding and loan readiness — FHA, conventional, auto and apartment approvals — with the plan in writing.</span></div>
-          <div><span class="ck y">✓</span><span><b>We encourage</b> you to have your own attorney or family member review anything before you sign.</span></div>
-          <div><span class="ck n">✕</span><span><b>We are not</b> a law firm, a lender, or a government program — and we'll never pretend to be one.</span></div>
-          <div><span class="ck n">✕</span><span><b>We don't</b> do pressure deadlines, door-knock ambushes, or “sign today or lose it” games.</span></div>
-          <div><span class="ck n">✕</span><span><b>We won't</b> quote a price we can't stand behind at the closing table.</span></div>
+          <div><span class="ck y"><svg class="pg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>We are</b> a local home-buying team that puts every option in writing and closes through attorney + title.</span></div>
+          <div><span class="ck y"><svg class="pg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>We will</b> tell you when listing with an agent, a loan modification, or doing nothing beats our offer.</span></div>
+          <div><span class="ck y"><svg class="pg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>We coach</b> credit rebuilding and loan readiness — FHA, conventional, auto and apartment approvals — with the plan in writing.</span></div>
+          <div><span class="ck y"><svg class="pg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>We encourage</b> you to have your own attorney or family member review anything before you sign.</span></div>
+          <div><span class="ck n"><svg class="pg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></span><span><b>We are not</b> a law firm, a lender, or a government program — and we'll never pretend to be one.</span></div>
+          <div><span class="ck n"><svg class="pg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></span><span><b>We don't</b> do pressure deadlines, door-knock ambushes, or “sign today or lose it” games.</span></div>
+          <div><span class="ck n"><svg class="pg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></span><span><b>We won't</b> quote a price we can't stand behind at the closing table.</span></div>
         </div>
         <p class="fine">If you're facing foreclosure, you also have the right to talk to a HUD-approved housing counselor and your lender's loss-mitigation department — for free. Ask us and we'll point you to them, even if it means we don't buy the house.</p>
       </div>
@@ -693,9 +705,9 @@ footer p{color:var(--mut2);font-size:13.5px;line-height:1.7;max-width:560px}
     <div class="intake">
       <div class="panel">
         <div class="mode" role="group" aria-label="I am a">
-          <button id="modeSell" class="on">🏠 I need to sell</button>
-          <button id="modeCredit">📈 Rebuild credit / get loan-ready</button>
-          <button id="modeBuy">🔑 I'm a buyer</button>
+          <button id="modeSell" class="on"><svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.8 9.6v10.2h12.4V9.6"/><path d="M9.8 19.8v-5.4h4.4v5.4"/></svg>I need to sell</button>
+          <button id="modeCredit"><svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4v15.5h16.5"/><path d="m6.5 15.5 4-4.2 3.2 2.6 5-6.4"/><path d="M15.4 7.3h3.4v3.4"/></svg>Rebuild credit / get loan-ready</button>
+          <button id="modeBuy"><svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.5" r="4.6"/><path d="m11.4 12.1 8-8"/><path d="m16.2 7.3 3 3"/><path d="m13.6 9.9 2.4 2.4"/></svg>I'm a buyer</button>
         </div>
         <div class="f2">
           <div class="field"><label for="fName">Your name</label><input id="fName" autocomplete="name" placeholder="First and last"></div>
@@ -796,27 +808,27 @@ $('#langEs').addEventListener('click',function(){setLang(true)});
 
 /* situations */
 var SITS=[
- {ic:'📬',t:'Foreclosure notice',p:'Letters are coming and a court date may be set.',
+ {ic:'<svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 5.6 7.5-5.6"/></svg>',t:'Foreclosure notice',p:'Letters are coming and a court date may be set.',
   tag:'Time matters most',h:'You likely have more time than the letters suggest',
   b:'In Illinois and Indiana, foreclosure runs through the courts — which means decision points, not a single cliff. Depending on where your case stands, catching up the loan, a subject-to sale, or a cash sale that protects your equity may all still be on the table.',
   steps:['We check where your case actually stands — court stage and any sale date.','We lay out reinstatement, subject-to and cash numbers side by side.','You pick the path that protects your equity and your next move.']},
- {ic:'💳',t:'Behind on payments',p:'Missed payments are stacking up, no court date yet.',
+ {ic:'<svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M6.5 15h4"/></svg>',t:'Behind on payments',p:'Missed payments are stacking up, no court date yet.',
   tag:'Most options open',h:'This is the best moment to act',
   b:'Before a foreclosure filing, every path is open: catch up through a subject-to sale, sell as-is for cash, or novate for a retail price. Acting now protects your credit far better than waiting for the lender to choose the timeline.',
   steps:['Tell us the balance, payment and how far behind you are.','See all three paths with real numbers, in writing.','Close on your date — before it becomes the bank\u2019s date.']},
- {ic:'🕊️',t:'Inherited property',p:'A family home, maybe heirs in two states.',
+ {ic:'<svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4h11.5v13.5"/><path d="M7 4a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 0 7 20h11.5"/><path d="M7 20a2.5 2.5 0 0 1-2.5-2.5"/><path d="M10 8.5h5M10 12h5"/></svg>',t:'Inherited property',p:'A family home, maybe heirs in two states.',
   tag:'Probate-friendly',h:'We work with your family\u2019s attorney',
   b:'Inherited homes come with paperwork, memories and sometimes disagreement. We buy as-is — no cleanout, no repairs — and coordinate with probate counsel so every heir signs once, on one date, with the split in writing.',
   steps:['We confirm who\u2019s on title and what probate requires.','One written number for the house, as it sits today.','Close through title; proceeds split per the estate.']},
- {ic:'🔨',t:'Repairs are too much',p:'Roof, furnace, foundation — the list keeps growing.',
+ {ic:'<svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m13.5 5.5 5 5"/><path d="M15.8 3.6a4.6 4.6 0 0 0-5.9 5.9l2.6-2.6 1.8 1.8 2.6-2.6a4.6 4.6 0 0 0-1.1-2.5Z"/><path d="m10.6 10.6-6.4 6.4a1.8 1.8 0 1 0 2.6 2.6l6.4-6.4"/></svg>',t:'Repairs are too much',p:'Roof, furnace, foundation — the list keeps growing.',
   tag:'As-is means as-is',h:'Don\u2019t spend $40k to sell a house',
   b:'Contractor quotes scare off retail buyers and drain sellers. We price the house in its current condition — or, on a novation, we fund and manage the repairs and sell it fixed up, with your number agreed before work starts.',
   steps:['Walk us through what\u2019s broken — photos are enough to start.','Cash as-is number vs. novation number, side by side.','You choose speed or price. We handle the rest.']},
- {ic:'📦',t:'Relocating / life change',p:'Job move, divorce, downsizing, tired landlord.',
+ {ic:'<svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3.2 8.3 4.4v8.8L12 20.8l-8.3-4.4V7.6Z"/><path d="m3.7 7.6 8.3 4.4 8.3-4.4"/><path d="M12 12v8.8"/></svg>',t:'Relocating / life change',p:'Job move, divorce, downsizing, tired landlord.',
   tag:'Your date, not ours',h:'Sell on the date your life needs',
   b:'A traditional listing means showings, contingencies and a closing date that moves. We buy on your schedule — fast if the movers are booked, later if you need time — and you leave behind whatever you don\u2019t want to take.',
   steps:['Tell us your ideal move-out date.','Pick cash for certainty or novation for price.','Close through title on that date. Keys, done.']},
- {ic:'🏚️',t:'Vacant property',p:'Empty house, taxes and code tickets piling up.',
+ {ic:'<svg class="pg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.8 9.6v10.2h12.4V9.6"/><path d="m9.6 13.2 4.8 4.8m0-4.8-4.8 4.8"/></svg>',t:'Vacant property',p:'Empty house, taxes and code tickets piling up.',
   tag:'Stop the bleed',h:'Every month vacant costs real money',
   b:'Taxes, insurance, lawn tickets, frozen pipes, copper thieves — a vacant house is a liability wearing a roof. We take it as it sits, settle the tax and lien picture at closing, and put it back to work for a local family or buyer.',
   steps:['We pull taxes, liens and code violations into one picture.','As-is cash number with the debts handled at closing.','You\u2019re out from under it — usually in weeks, not seasons.']}
@@ -1053,7 +1065,7 @@ $$('[data-path]').forEach(function(c){c.addEventListener('click',function(){
 $('#copyBtn').addEventListener('click',function(){
   var t=summary();
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(t).then(function(){$('#toast').textContent='✓ Copied — paste it into a text or email to Premier Group.'},
+    navigator.clipboard.writeText(t).then(function(){$('#toast').textContent='Copied — paste it into a text or email to Premier Group.'},
       function(){$('#toast').textContent='Copy blocked by the browser — select the summary text manually.'});
   }else{$('#toast').textContent='Select the summary text and copy it manually.'}
 });
@@ -1061,7 +1073,7 @@ $('#dlBtn').addEventListener('click',function(){
   var blob=new Blob([summary()],{type:'text/plain'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='premier-group-inquiry.txt';document.body.appendChild(a);a.click();a.remove();
-  $('#toast').textContent='✓ Downloaded premier-group-inquiry.txt';
+  $('#toast').textContent='Downloaded premier-group-inquiry.txt';
 });
 /* Lead delivery: hidden bridge iframe on geodm.us (origin already activated
    Dec 24, 2026) relays to hello@geodm.us — no activation step on the
